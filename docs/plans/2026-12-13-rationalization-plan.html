@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martian Robots – észszerűsítési terv</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131a;--card:#181e29;--line:#303b4e;--text:#e8eef8;--muted:#adbad0;--accent:#7bdcff;--ok:#7be0ad;--warn:#f7ca72}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:42px 24px 64px}h1,h2,h3{line-height:1.18}h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 10px}h2{color:var(--accent);margin-top:42px}h3{margin:0 0 8px}.lede,.muted{color:var(--muted)}.summary,.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.summary{border-left:4px solid var(--accent)}.phase h3{color:var(--accent)}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 8px 0;color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{padding:12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--accent)}tr:last-child td{border-bottom:0}code{color:#c9eeff;font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}.ok{color:var(--ok)}.warn{color:var(--warn)}a{color:var(--accent)}@media(max-width:700px){main{padding:28px 16px 48px}table{display:block;overflow-x:auto}th,td{min-width:155px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Észszerűsítési terv</h1>
+    <p class="lede">Martian Robots · 2026-12-13 · az architektúra-audit és a projekttopológia alapján</p>
+    <span class="tag">végrehajtásra előkészített terv</span><span class="tag">nem teljes újraírás</span><span class="tag">statikus webapp + Chrome MV3</span>
+  </header>
+
+  <section class="summary">
+    <h2>Cél és döntés</h2>
+    <p>A cél a kiadási regressziók megelőzése, a külső metaadatok DOM-határának lezárása és a jövőbeli modulleválasztások biztonságos előkészítése. A 2D panoráma, a NASA/PDS adatút, a renderelés és a meglévő kiadási modell működése változatlan marad.</p>
+    <p><strong>Rögzített tulajdonosi döntés:</strong> a <code>dist/mars-data-dump</code> manuális, géphez kötött adatimportja szándékos folyamat. Nem része ennek a tervnek, nem alakítjuk át konfigurálható vagy CI-s lépéssé.</p>
+    <p><strong class="ok">Végrehajtási állapot (2026-12-13):</strong> az 1–3. lépés elkészült; a 4. lépés szerinti kontrollpont megtörtént. A manuális metadata-import változatlan maradt.</p>
+  </section>
+
+  <section>
+    <h2>Hatókör</h2>
+    <table>
+      <thead><tr><th>Beleértve</th><th>Kifejezetten nem cél</th></tr></thead>
+      <tbody><tr>
+        <td>Deploy előtti, automatizált ellenőrzési kapu; metadata panel DOM-biztonsága; fokozatos modulleválasztás alapelvei és első, kis lépése.</td>
+        <td>Bundler, csomagkezelő vagy nyelvváltás bevezetése; teljes <code>app.js</code> újraírás; 2D render-mag, NASA/PDS adapterek vagy 3D funkció újratervezése; manuális metadata-import módosítása.</td>
+      </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Végrehajtási sorrend</h2>
+
+    <article class="phase">
+      <h3>1. Kiadási minőségkapu <span class="ok">— elkészült</span></h3>
+      <p><strong>Érintett fájlok:</strong> <code>.github/workflows/deploy-pages.yml</code>, új <code>tools/verify-runtime.mjs</code>, szükség esetén a két meglévő regressziós teszt.</p>
+      <p><strong>Változtatás:</strong> legyen egyetlen, platformfüggetlen Node belépési pont, amely a saját runtime JavaScript-fájlokat szintaktikailag ellenőrzi (a vendorizált <code>dist/vendor/</code> nélkül), majd futtatja a panorámajelölt- és helyfüggő vetítési regressziókat. A workflow külön <code>verify</code> jobban futtatja ezt rögzített Node LTS verzióval; a Pages-deploy csak sikeres <code>verify</code> után indulhat.</p>
+      <p><strong>Megőrzendő szerződés:</strong> a Pages ugyanazt a <code>dist/</code> artefaktumot telepíti, és kézi <code>workflow_dispatch</code> esetén is lefut az ellenőrzés.</p>
+      <p><strong>Elfogadási feltétel:</strong> zöld ágon a workflow futtatja az ellenőrzést, hibás JS vagy hibázó regressziós teszt esetén a deploy job nem indul el.</p>
+      <p><strong>Ellenőrzés:</strong> helyben <code>node tools/verify-runtime.mjs</code>; CI-ben egy szándékosan hibás, ideiglenes változtatással ellenőrzött blokkolás, amelyet a végleges diffből el kell távolítani.</p>
+    </article>
+
+    <article class="phase">
+      <h3>2. Külső metadata biztonságos DOM-megjelenítése <span class="ok">— elkészült</span></h3>
+      <p><strong>Érintett fájlok:</strong> <code>dist/app.js</code>; új, csak akkor bevezetett tiszta segédmodul, ha a paneladatok leválasztása tényleg csökkenti a felelősségeket.</p>
+      <p><strong>Változtatás:</strong> a <code>panel(i)</code> metadata-sorait ne template stringes <code>innerHTML</code> állítsa elő. A címkék és értékek <code>dt</code>/<code>dd</code> DOM-elemként, <code>textContent</code>-tel készülnek; a forráslink csak elvárt <code>https:</code> URL-t kap. A lokalizációs, verziózott belső HTML ettől elkülönítve marad.</p>
+      <p><strong>Megőrzendő szerződés:</strong> az adatlap jelenlegi sorai, fordításai, kép-előnézete és eredeti forráslinkje változatlanul látható; rossz URL esetén a link nem kap veszélyes célt.</p>
+      <p><strong>Elfogadási feltétel:</strong> HTML-karaktereket tartalmazó távoli metadata literális szövegként jelenik meg, nem létrehozott elemként vagy futtatható attribútumként.</p>
+      <p><strong>Ellenőrzés:</strong> strukturált DOM-ellenőrzés teszt-double rekorddal; utána kézi böngésző-forgatókönyv: Curiosity és Perseverance kép megnyitása, metadata panel és eredeti forráslink ellenőrzése.</p>
+    </article>
+
+    <article class="phase">
+      <h3>3. Kontrollált első modulleválasztás <span class="ok">— elkészült</span></h3>
+      <p><strong>Választott első cél:</strong> az állapotátviteli és exportmodálok tiszta kódolása/dekódolása (<code>shareParams</code>, state-transfer payload, hash-extrakció). Ez jóval kisebb kockázatú, mint a Canvas-renderer vagy a Crossview teljes leválasztása, mégis megszüntet egy önálló felelősségcsoportot a fő modulból.</p>
+      <p><strong>Érintett fájlok:</strong> <code>dist/app.js</code>, új <code>dist/state-transfer.mjs</code>, új Node-regressziós teszt a <code>tools/</code> alatt, valamint csak akkor <code>dist/index.html</code>, ha az importhoz új modulscript szükséges.</p>
+      <p><strong>Változtatás:</strong> a tiszta URL/hash-paraméter feldolgozást és determinisztikus kódolást az új modul exportálja. Az <code>app.js</code> megtartja a DOM-ot, a <code>history.replaceState</code>-et, a vágólapot és a letöltési modált. Nem költözik vele Crossview-állapot, panorámaállapot vagy hálózati kérés.</p>
+      <p><strong>Megőrzendő szerződés:</strong> a korábbi megosztási hash-ek továbbra is visszaállíthatók; érvénytelen bemenet ugyanazt a felhasználói hibajelzést adja; a normál URL-paraméterek és a Crossview tömörített <code>cv</code> payload változatlanok.</p>
+      <p><strong>Elfogadási feltétel:</strong> a tiszta modul teszteli az üres, hash-es, teljes URL-es, hibás és visszafelé kompatibilis bemenetet; az alkalmazásból exportált állapot újratöltés után ugyanazt a rover/Sol/navigációs állapotot adja.</p>
+      <p><strong>Ellenőrzés:</strong> Node-regresszió; böngészőben export → import → újratöltés forgatókönyv. A vizuális elrendezést a felhasználó ellenőrzi, ha az érintett modál megjelenése változna.</p>
+    </article>
+
+    <article class="phase">
+      <h3>4. Megállási pont és következő döntés <span class="ok">— teljesítve</span></h3>
+      <p>Az első három lépés után nem következett automatikus nagyrefaktor. A teljes ellenőrzési kapu sikeresen lefutott, a diffet átnéztem. A következő cél csak külön feladatban választható: Crossview URL-állapot, flatfield modell/cache vagy export-workbench. A render-mag, rover-adapterek és a <code>loadLocationPanorama()</code> életciklusa külön karakterizációs teszt és külön emberi jóváhagyás nélkül nem bontható.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Függőségek és regressziós utak</h2>
+    <table>
+      <thead><tr><th>Lépés</th><th>Topológiából következő regressziós út</th><th>Bizonyíték</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>main</code> push → ellenőrzés → Pages artefaktum → deploy</td><td>CI job-függőség, <code>node tools/verify-runtime.mjs</code></td></tr>
+        <tr><td>2</td><td>kép kiválasztása → <code>panel(i)</code> → metadata és forráslink</td><td>strukturált DOM-assert; Curiosity és Perseverance kézi adatlap-ellenőrzés</td></tr>
+        <tr><td>3</td><td>állapotmódosítás → hash export → import/újratöltés → <code>loadLocationPanorama()</code></td><td>codec teszt; export-import böngészőforgatókönyv</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Végrehajtási szabályok</h2>
+    <ul>
+      <li>Minden lépés külön, kicsi diff legyen. A 2. és 3. lépés előtt először karakterizációs/regressziós teszt készül.</li>
+      <li>A <a href="../project-topology.md">projekttopológiát</a> ugyanabban a diffben frissítem, ha belépési pont, külső szerződés vagy regressziós kapcsolat változik.</li>
+      <li>Nem vezetünk be új függőséget kizárólag tesztelés kedvéért; a böngészőfüggő viselkedéshez a meglévő, strukturált lehetőségeket és célzott kézi forgatókönyvet használjuk.</li>
+      <li>A kézi metadata-import szándékosan változatlan marad, ezért sem a CI, sem a funkcionális tesztek nem írnak vagy törölnek manifestadatot.</li>
+      <li>Ez a terv nem felhatalmazás a végrehajtásra; végrehajtáskor a felhasználó aktuális kérése és a magasabb szintű szabályok az irányadók.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

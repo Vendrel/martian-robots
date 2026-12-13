@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martian Robots – teljeskörű architektúra-audit</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10131a; --panel:#181d27; --line:#2d3646; --text:#e7edf7; --muted:#a7b3c7; --cyan:#77d9ff; --green:#76ddad; --amber:#f6c768; --red:#ff8d8d; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text); font:16px/1.58 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    main { max-width:1100px; margin:auto; padding:42px 24px 64px; } h1,h2,h3 { line-height:1.18; } h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.25rem); } h2 { margin-top:42px; color:var(--cyan); } h3 { margin:0 0 8px; font-size:1.06rem; } p,li { max-width:90ch; } .lede,.muted { color:var(--muted); } .meta { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 28px; } .tag { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 10px; color:var(--muted); font-size:.88rem; } .summary { border-left:4px solid var(--cyan); background:var(--panel); padding:18px 20px; border-radius:0 10px 10px 0; } table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; } th,td { padding:12px; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); } th { color:var(--cyan); } tr:last-child td { border-bottom:0; } code { color:#c5ebff; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; } .finding { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; margin:16px 0; } .priority { font-weight:700; } .p1 { color:var(--red); } .p2 { color:var(--amber); } .p3 { color:var(--green); } .ok { color:var(--green); } a { color:var(--cyan); } @media (max-width:700px) { main { padding:28px 16px 48px; } table { display:block; overflow-x:auto; } th,td { min-width:160px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Martian Robots – architektúra-audit</h1>
+    <p class="lede">Teljes projektfelmérés a jelenlegi munkafa alapján. Diagnózis, nem implementációs terv: a kódon kívül csak a topológiai térkép készült el.</p>
+    <div class="meta"><span class="tag">2026-12-13</span><span class="tag">statikus webapp + Chrome MV3</span><span class="tag">audittípus: teljeskörű</span><span class="tag">kritikus megállapítás: nincs</span></div>
+  </header>
+
+  <section class="summary" aria-labelledby="conclusion">
+    <h2 id="conclusion">Vezetői összegzés</h2>
+    <p>A projekt funkcionálisan gazdag, és több jó, izolált határt már kialakított: a panorámajelölt-választás és a helyfüggő vetítés tiszta, Node alatt tesztelhető modul, a 3D-rész külön könyvtár, a NASA-kérésekhez pedig közös ütemező tartozik. A fő 2D alkalmazás azonban egyetlen, közvetlenül kiadott <code>dist/app.js</code> modulba koncentrálja az állapotot, a UI-t, a kamera-geometriát és az exportokat. A legközelebbi, alacsony kockázatú javítás a kiadási ellenőrzések CI-be emelése; széles refaktor most nem indokolt emberi döntés és karakterizációs tesztek nélkül.</p>
+  </section>
+
+  <section>
+    <h2>Megvalósítási állapot (2026-12-13)</h2>
+    <ul>
+      <li><span class="ok">A-01 lezárva:</span> a Pages-deploy előtt a <code>verify</code> job Node 22-vel futtatja a saját runtime szintaktikai ellenőrzését és négy regressziós tesztet.</li>
+      <li><span class="ok">A-03 lezárva:</span> a metadata panel külső értékeit külön modul kizárólag <code>textContent</code>-tel írja a DOM-ba; a forráslink csak engedélyezett NASA/JPL <code>https:</code> hostra mutathat.</li>
+      <li><span class="ok">A-02 első lépése elkészült:</span> a state-transfer URL/hash feldolgozása tiszta, tesztelt <code>dist/state-transfer.mjs</code> modulba került. Szélesebb refaktor nem része ennek a végrehajtásnak.</li>
+      <li>A-04 a tulajdonosi döntés alapján szándékos, manuális folyamat, ezért nem módosult. A-05 alacsony prioritású dokumentációs eltérés, nem képezte az elfogadott terv részét.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Hatókör és módszer</h2>
+    <ul>
+      <li>Vizsgált terület: repository-struktúra, belépési pontok, futtatási és terjesztési konfiguráció, saját runtime-modulok, eszközök, tesztek, adattárolók és külső szerződések.</li>
+      <li>A futtatókód közvetlenül a <code>dist/</code> alatt él: a GitHub Pages workflow ezt a könyvtárat tölti fel, és a Manifest V3 csomag is ezt használja.</li>
+      <li>A jelenlegi munkafa nem tiszta: a <code>dist/app.js</code> már módosított volt. Ezt nem változtattam meg; a megállapítások a jelenlegi, megfigyelt állapotra vonatkoznak.</li>
+      <li>Nem történt élő NASA/PDS API-hívás, bővítménytelepítés vagy vizuális UI-minősítés. Ezekhez külön hálózati, illetve kézi ellenőrzés kellene.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Megfigyelt rendszerkép</h2>
+    <table>
+      <thead><tr><th>Réteg</th><th>Megfigyelt felelősség</th><th>Fő szerződés / kockázat</th></tr></thead>
+      <tbody>
+        <tr><td>Belépés és UI</td><td><code>dist/index.html</code>, <code>styles.css</code>, lokalizációk, a fő <code>app.js</code> modul.</td><td>A DOM-azonosítók és a globális oldalszintű állapot a fő integrációs szerződés.</td></tr>
+        <tr><td>2D panoráma</td><td>Rover-adapterek, CAHV/CAHVOR/CAHVORE geometria, Canvas-render, culling, kijelölés és gamepad.</td><td>A helyes kamera-vektor, képméret és az aktuális <code>loadEpoch</code> megőrzendő invariáns.</td></tr>
+        <tr><td>Adatforrások</td><td>Csomagolt gzip-manifest, statikus cache, NASA MSL/RSS, MER PDS.</td><td>A cache-first sorrend, a manifest validáció és a NASA-kérések rate-limit kezelése üzemi kritikus.</td></tr>
+        <tr><td>3D</td><td>Külön <code>three-d/</code> modulok, Worker, Three.js, IndexedDB és opcionális PDS engedély.</td><td>Kísérleti és rejtett UI; csak konzisztens rover/Sol/helyszín-konteksszal alkalmazható eredmény.</td></tr>
+        <tr><td>Terjesztés</td><td><code>.github/workflows/deploy-pages.yml</code> és <code>dist/manifest.json</code>.</td><td>A Pages és az extension ugyanazt az artefaktumot használja; a platformeltérés regressziós felület.</td></tr>
+        <tr><td>Minőségkapuk</td><td>Két Node-regressziós szkript és számos diagnosztikai eszköz.</td><td>A tesztek léteznek, de a telepítési workflow nem futtatja őket.</td></tr>
+      </tbody>
+    </table>
+    <p>A részletes funkció- és függvénykapcsolati index: <a href="../project-topology.md"><code>docs/project-topology.md</code></a>.</p>
+  </section>
+
+  <section>
+    <h2>Megállapítások</h2>
+
+    <article class="finding">
+      <h3><span class="priority p1">P1 · A-01</span> — A kiadás előtt nincs automatizált minőségkapu</h3>
+      <p><strong>Bizonyíték.</strong> A <code>.github/workflows/deploy-pages.yml</code> checkout, Pages-konfiguráció, feltöltés és deploy lépéseket tartalmaz, de nincs benne <code>node --check</code> vagy tesztfuttatás. Közben két determinisztikus regressziós teszt létezik: <code>tools/panorama-selection-regression.mjs</code> és <code>tools/location-aware-projection-regression.mjs</code>.</p>
+      <p><strong>Következmény.</strong> Egy szintaktikai hiba vagy a már rögzített panoráma-/helyvetítési viselkedés regressziója közvetlenül települhet. Mivel a <code>dist/</code> egyben szerkesztett futtatókód, nincs buildfázis, amely ezt természetesen elkapná.</p>
+      <p><strong>Arányos javaslat.</strong> Első lépésben legyen külön, deploy előtti Node-job: saját <code>.js</code>/<code>.mjs</code> fájlok szintaktikai ellenőrzése, majd a két jelenlegi regressziós szkript. Nem szükséges csomagkezelő vagy bundler bevezetése. A „nem változtatunk” alternatíva csak akkor védhető, ha minden kiadás előtt dokumentáltan kézzel futnak ezek a parancsok.</p>
+      <p><strong>Ellenőrzés.</strong> Szándékosan hibás tiszta modulon bukik a check; a két teszt zöld kimenete a telepítés feltétele.</p>
+    </article>
+
+    <article class="finding">
+      <h3><span class="priority p2">P2 · A-02</span> — A 2D főmodul túl sok, egymástól független felelősséget visz</h3>
+      <p><strong>Bizonyíték.</strong> A <code>dist/app.js</code> 1290 sorban a 2D UI inicializálását, rover-adaptereket, hálózati ütemezést, kamera-geometriát, Canvas-renderelést, helyszíncsoportosítást, kutatási módot, exportokat, Crossview-t, flatfield-szerkesztőt és képkeresést együtt tartja. Ugyanaz a globális <code>s</code> állapot szolgál több eltérő folyamatot.</p>
+      <p><strong>Következmény.</strong> Egy új funkció vagy lokális javítás nehezen izolálható; a render-, UI- és adatbetöltési utak rejtett összekapcsolódása miatt nő a regressziós felület. Ez tényleges fejlesztési súrlódás, nem puszta stíluspreferencia.</p>
+      <p><strong>Arányos javaslat.</strong> Ne teljes újraírás történjen. A következő, egyértelműen körülhatárolt fejlesztéskor az érintett funkció saját, tiszta vagy explicit függőségekkel rendelkező modulba költözzön, előbb karakterizációs teszttel. Jó első jelöltek: Crossview URL-állapot, export/state-transfer vagy flatfield cache; a render-mag csak dedikált mérési tervvel bontandó.</p>
+      <p><strong>Nem-változtatás alternatívája.</strong> Rövid távon megtartható, ha minden változás előtt a topológiából levezetett regressziós útvonalakat és a <code>loadEpoch</code> állapotinvariánst célzottan ellenőrzik.</p>
+    </article>
+
+    <article class="finding">
+      <h3><span class="priority p2">P2 · A-03</span> — Külső rover-metaadat kerül escape nélküli HTML-összeállításba</h3>
+      <p><strong>Bizonyíték.</strong> A <code>dist/app.js</code> <code>panel(i)</code> függvénye a NASA/PDS rekordból származó például <code>instrument</code>, dátum és kameraértékeket template stringből készített <code>innerHTML</code>-lel írja a metadata panelbe. Az értékek külső rendszerek válaszából érkeznek.</p>
+      <p><strong>Következmény.</strong> Egy hibás vagy kompromittált upstream rekord a webes kiadásban DOM-alapú XSS felületet adhat. Extensionben a CSP csökkentheti a kihasználhatóságot, de a szerződés jelenleg nincs megbízhatóan a DOM-határnál lezárva.</p>
+      <p><strong>Arányos javaslat.</strong> A metadata-sorokat <code>document.createElement</code> és <code>textContent</code> használatával építsd fel; a forrás URL-jét megengedett <code>https:</code> originre validáld. Adj regressziós tesztet HTML-karaktert tartalmazó rekorddal. A lokális, verziózott fordítások <code>innerHTML</code>-használata ettől elkülönítendő.</p>
+      <p><strong>Ellenőrzés.</strong> A tesztrekord szövegeként adott <code>&lt;img ...&gt;</code> literálisan jelenik meg, nem hoz létre elemet.</p>
+    </article>
+
+    <article class="finding">
+      <h3><span class="priority p2">P2 · A-04</span> — A kiadási forrás és a gépfüggő adatimport nincs egyértelműen elkülönítve</h3>
+      <p><strong>Bizonyíték.</strong> A teljes szerkesztett alkalmazás a kiadott <code>dist/</code>-ben él; cache-busting query értékek kézzel szerepelnek az <code>index.html</code>-ben és importokban. A <code>dist/mars-data-dump</code> importszkript fix <code>/Volumes/Zike/Ideiglenes</code> letöltési útvonalat használ.</p>
+      <p><strong>Következmény.</strong> A kiadási folyamat könnyen gép- és manuális verziószámfüggővé válik; más fejlesztő vagy CI környezet nem tudja változtatás nélkül reprodukálni az adatimportot. Ez karbantarthatósági kockázat, nem jelenlegi futási hiba.</p>
+      <p><strong>Arányos javaslat.</strong> Későbbi, külön jóváhagyott fejlesztésben a bemeneti könyvtár legyen argumentum vagy környezeti változó, és készüljön egy rövid, parancsokkal megismételhető release-checklista. A statikus, build nélküli terjesztési modell önmagában megtartható.</p>
+    </article>
+
+    <article class="finding">
+      <h3><span class="priority p3">P3 · A-05</span> — Fejlesztői dokumentációs eltérés a telepítési ághoz képest</h3>
+      <p><strong>Bizonyíték.</strong> A workflow <code>main</code> ágra figyel, a repository aktuális ága is <code>main</code>, míg a <code>README-internal.md</code> telepítési része <code>master</code>-t említ.</p>
+      <p><strong>Következmény és javaslat.</strong> Alacsony kockázatú, de félrevezető kézi kiadási útmutató. A következő dokumentációs karbantartáskor javítandó.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Erősségek</h2>
+    <ul>
+      <li><span class="ok">Tiszta határok:</span> a panorámajelölt-választás és a helyfüggő vetítés DOM- és Canvas-független modul, közvetlen regressziós teszttel.</li>
+      <li><span class="ok">Aszinkron védelem:</span> a panorama betöltés <code>loadEpoch</code>-ot, a Crossview saját futásazonosítót használ a régi válaszok eldobására.</li>
+      <li><span class="ok">Hálózati fegyelem:</span> a NASA-kérések közös ütemezőben kapnak pacinget, újrapróbálást, rövid cache-t és UI-állapotot.</li>
+      <li><span class="ok">3D elkülönítés:</span> a Three.js, Worker, PDS keresés és IndexedDB nem szivárog szét a 2D renderer kis moduljaiba.</li>
+      <li><span class="ok">Jogosultsági határ:</span> a 3D PDS hostok opcionális Chrome-engedélyként vannak modellezve.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Javasolt, kontrollált következő sorrend</h2>
+    <ol>
+      <li>Alacsony kockázat: CI minőségkapu bevezetése a meglévő checkekre és tesztekre.</li>
+      <li>Alacsony-közepes kockázat: a metadata panel külső értékeinek DOM-biztonságos megjelenítése, regressziós teszttel.</li>
+      <li>Csak külön jóváhagyással: a következő nagy 2D funkcióhoz a szűken érintett <code>app.js</code> felelősség fokozatos leválasztása; teljes monolit-refaktor nem ajánlott első lépésként.</li>
+      <li>Később: hordozható metadata-import és kiadási checklist; a belső README ághivatkozásának javítása.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Ténylegesen futtatott ellenőrzések</h2>
+    <ul>
+      <li><code>node --check</code> minden saját <code>dist/**/*.js</code> és <code>dist/**/*.mjs</code> fájlon (a vendorizált Three.js kizárásával): <span class="ok">sikeres</span>.</li>
+      <li>JSON-szintaxis ellenőrzése minden <code>dist/**/*.json</code> fájlon: <span class="ok">sikeres</span>.</li>
+      <li><code>node tools/panorama-selection-regression.mjs</code>: <span class="ok">sikeres</span>.</li>
+      <li><code>node tools/location-aware-projection-regression.mjs</code>: <span class="ok">sikeres</span>.</li>
+    </ul>
+    <p class="muted">Nem ellenőrzött: élő NASA/PDS hálózati kompatibilitás, Chrome MV3 engedélykérés és extension életciklus, valamint a tényleges vizuális panorámaminőség. Ezekhez a jelen audit nem kért hálózati vagy képi/kézi ellenőrzést.</p>
+  </section>
+</main>
+</body>
+</html>
