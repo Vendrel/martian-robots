@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martian Robots – Szintetikus panorámageometria terv</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131a;--card:#181e29;--line:#303b4e;--text:#e8eef8;--muted:#adbad0;--accent:#7bdcff;--ok:#7be0ad;--warn:#f7ca72;--bad:#ff9e9e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:42px 24px 64px}h1,h2,h3{line-height:1.18}h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 10px}h2{color:var(--accent);margin-top:46px}h3{margin:0 0 8px;color:var(--accent)}a{color:var(--accent)}.lede,.muted{color:var(--muted)}.summary,.phase,.callout{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.summary{border-left:4px solid var(--accent)}.callout.warn{border-left:4px solid var(--warn)}.callout.bad{border-left:4px solid var(--bad)}.phase{padding:22px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 8px 0;color:var(--muted);font-size:.9rem}.ok{color:var(--ok)}.warn-text{color:var(--warn)}.bad-text{color:var(--bad)}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{padding:12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--accent)}tr:last-child td{border-bottom:0}code{color:#c9eeff;font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}pre{margin:12px 0;padding:14px;background:#0d1118;border:1px solid var(--line);border-radius:8px;overflow:auto;color:#dbeafe}nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px}nav ol{margin:0;padding-left:1.25rem;columns:2;gap:32px}.diagram{display:block;width:100%;height:auto;background:#0d1118;border:1px solid var(--line);border-radius:12px;margin:16px 0}.small{font-size:.92rem}@media(max-width:720px){main{padding:28px 16px 48px}table{display:block;overflow-x:auto}th,td{min-width:165px}nav ol{columns:1}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Szintetikus panorámageometria – implementációs terv</h1>
+    <p class="lede">Martian Robots · 2026-12-13 · bővítményben futó, aktiválható kutatási funkció</p>
+    <span class="tag">végrehajtásra előkészített</span><span class="tag">Chrome MV3, extension-only</span><span class="tag">lokális képfeldolgozás</span><span class="tag">provenance-first</span>
+  </header>
+
+  <section class="summary">
+    <h2>Cél és ajánlott döntés</h2>
+    <p>A funkció az aktív Sol/helyszín panorámából ma kizárt képeit feldolgozási sorba rendezi, a már hiteles kamerageometriájú képekkel lokálisan összeveti, majd csak szigorú mérési kapuk teljesülésekor <strong>szintetikus, ideiglenes rendergeometriát</strong> becsül. Az elfogadott és elutasított eredmények teljes nyomvonallal exportálhatók JSON-ba; a jelenlegi, kézi metadata-import folyamat változatlan marad.</p>
+    <p><strong>Ajánlás:</strong> kétlépcsős bevezetés. Előbb azonos Curiosity MASTCAM-termékcsaládon működő, biztonságos geometriaátvitel és a mérési alapok készüljenek el. A szabad képi illesztésből származó pózbecslés csak ezt követően, elrejtett kutatási módban, kalibrált visszamérés után kapcsolható be.</p>
+  </section>
+
+  <nav aria-label="Tartalomjegyzék">
+    <ol>
+      <li><a href="#boundary">Jelentés és határ</a></li>
+      <li><a href="#evidence">Megfigyelt kiinduló állapot</a></li>
+      <li><a href="#feasibility">Technológiai következtetés</a></li>
+      <li><a href="#architecture">Célarchitektúra</a></li>
+      <li><a href="#contract">Adatszerződés és import</a></li>
+      <li><a href="#workflow">Feldolgozási folyamat</a></li>
+      <li><a href="#phases">Végrehajtási sorrend</a></li>
+      <li><a href="#verification">Ellenőrzés és elfogadás</a></li>
+      <li><a href="#risks">Kockázatok és döntési kapuk</a></li>
+    </ol>
+  </nav>
+
+  <section id="boundary">
+    <h2>1. Jelentés és szakmai határ</h2>
+    <div class="callout warn">
+      <p><strong>Nem NASA-metaadat:</strong> a pixelillesztés legfeljebb egy adott renderelőhöz megfelelő, ellenőrizhető becslést tud előállítani. Nem bizonyítja, hogy a NASA az irányszöget ismerte, és nem helyettesíti a küldetés eredeti kamera- vagy navigációs adatát.</p>
+      <p>Minden eredményben kötelező a <code>synthetic</code> jelölő, az algoritmus- és paraméterverzió, a hivatkozott forrásképek, a maradékhiba, a döntési ok és a létrehozás ideje. Az eredeti rekordot nem írjuk felül, és a szintetikus réteg alapértelmezetten ki van kapcsolva.</p>
+    </div>
+    <table>
+      <thead><tr><th>Beleértve</th><th>Nem cél</th></tr></thead>
+      <tbody><tr>
+        <td>Extension-only, lokális pixelolvasás; explicit indítású Sol/helyszín-sor; szünet/folytatás; becslés, minősítés, export; külön „Szintetikus geometria” panorámaréteg.</td>
+        <td>NASA/PDS rekord módosítása; teljes archívum automatikus végigfuttatása; böngészőből projektmappába írás; canonical manifest hallgatólagos felülírása; bizonytalan találat automatikus megjelenítése.</td>
+      </tr></tbody>
+    </table>
+  </section>
+
+  <section id="evidence">
+    <h2>2. Megfigyelt kiinduló állapot</h2>
+    <table>
+      <thead><tr><th>Bizonyíték</th><th>Következmény a tervre</th></tr></thead>
+      <tbody>
+        <tr><td><code>dist/app.js</code>: <code>usablePanoramaModel()</code> csak érvényes CAHV/CAHVOR/CAHVORE összetevőkkel, Curiosity és Perseverance esetén pedig orientációval enged panorámába képet.</td><td>A meglévő kizárást meg kell őrizni. A becsült rekord külön adatút, soha nem enyhíti a normál jelöltválasztást.</td></tr>
+        <tr><td><code>panoramaExcludedImages()</code>, <code>excludedImagesAtLocation()</code> és <code>hydrateCuriosityExcludedImages()</code> már azonosítják a kizárt képeket; Curiositynél létezik termékcsalád-alapú MASTCAM magasfelbontású társítás.</td><td>Ez az első, alacsony kockázatú jelöltkészlet. A feldolgozó nem új adatforrást vezet be.</td></tr>
+        <tr><td>A 3D worker <code>OffscreenCanvas</code>-szal olvas pixelt, a <code>fetchExtensionImageBitmap()</code> és a workbench pixel-audit ténylegesen teszteli az extension-környezetet.</td><td>A képolvasás és worker-feldolgozás műszakilag lehetséges; minden képen külön olvashatósági próba kell.</td></tr>
+        <tr><td><code>localRoverRecords()</code> kizárólag a <code>mars-rover-360-export/v1</code> canonical, Solonkénti manifestet tölti. A <code>dist/mars-data-dump</code> szándékosan manuális importáló.</td><td>Egy új JSON puszta bemásolása még nem kerül a panorámába. A szintetikus sidecarhoz explicit olvasó/egyesítő szerződés szükséges; az importoló kézi marad.</td></tr>
+        <tr><td>A meglévő <code>saveBlob()</code> export a böngésző rendes letöltési útját használja.</td><td>Az első változatnak nem kell <code>downloads</code> engedély; azt csak programozott letöltéskezelés tényleges igénye esetén szabad kérni.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="feasibility">
+    <h2>3. Technológiai következtetés</h2>
+    <p class="ok"><strong>Megvalósítható, de nem automatikus igazságforrás.</strong> A megfelelő technikai út az extension page → <code>ImageBitmap</code> → dedikált module worker → mérési eredmény/export. A nyilvános webes változatban a kereszt-eredetű kép Canvasra rajzolása képpontolvasáskor taint-problémát okozhat; a CORS-szerződés ezért blokkoló előfeltétel. Az extension meglévő hostengedélyei az első körben elegendőnek látszanak a már használt NASA/JPL forrásokhoz.</p>
+    <table>
+      <thead><tr><th>Technológia</th><th>Választás</th><th>Indok</th></tr></thead>
+      <tbody>
+        <tr><td>Képátadás és CPU munka</td><td><code>ImageBitmap</code> és <code>OffscreenCanvas</code> module workerben; transfer-listtel, majd <code>close()</code>.</td><td>Nem blokkolja a panoráma UI-ját, és nem másol feleslegesen nagy képadatot. A platform támogatja a workerbeli bitmap-létrehozást és az átadható objektumokat.</td></tr>
+        <tr><td>Jelöltpárosítás</td><td>Először termékcsalád/azonos kamera; utána többléptékű kulcspont–leíró–kétirányú egyeztetés + RANSAC geometriai szűrés.</td><td>A homográfia csak egyezések szűrésére szolgál; önmagában nem produkál elfogadható panorámapózt. A bevett ORB/AKAZE + RANSAC minta jó technikai kiindulás, de a konkrét küszöböket saját visszaméréssel kell kalibrálni.</td></tr>
+        <tr><td>Póz/geometria</td><td>Ismert referenciaképek kamera-sugaraiból determinisztikus orientáció- és egyszerű perspektivikus belsőparaméter-becslés; csak a dokumentált modell szerint kiírható CAHV.</td><td>Ismeretlen torzítást nem szabad CAHVOR(E)-ként kitalálni. Torzított, halszem- vagy gyenge lefedettségű jelölt elutasítandó.</td></tr>
+        <tr><td>Állapot</td><td>Külön IndexedDB-adatbázis a futássorhoz, rövid diagnosztikához és folytatáshoz; képpontok nem maradnak tartósan benne.</td><td>A 3D tárolótól független verziózás, és a képek újból letölthetők. Az extension IndexedDB-je tartós, de kvóta/eviction mérését kezelni kell.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Források: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image">MDN – CORS-képek Canvasban</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects">MDN – átadható objektumok</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/createImageBitmap">MDN – workerbeli createImageBitmap</a>; <a href="https://docs.opencv.org/4.13.0/dc/d16/tutorial_akaze_tracking.html">OpenCV – AKAZE/ORB és RANSAC</a>; <a href="https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies">Chrome – extension storage</a>; <a href="https://developer.chrome.com/docs/extensions/reference/api/downloads">Chrome – downloads permission</a>; <a href="https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions">Chrome – permission model</a>.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>4. Célarchitektúra</h2>
+    <svg class="diagram" viewBox="0 0 1040 370" role="img" aria-label="A szintetikus geometria feldolgozási adatfolyama">
+      <style>.b{fill:#182131;stroke:#4b617c;stroke-width:2}.t{fill:#e8eef8;font:16px system-ui}.s{fill:#adbad0;font:13px system-ui}.a{stroke:#7bdcff;stroke-width:3;fill:none;marker-end:url(#arrow)}.w{fill:#312b1d;stroke:#f7ca72;stroke-width:2}.g{fill:#173226;stroke:#7be0ad;stroke-width:2}</style>
+      <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#7bdcff"/></marker></defs>
+      <rect class="b" x="30" y="55" width="190" height="90" rx="10"/><text class="t" x="50" y="88">Aktív helyszín</text><text class="s" x="50" y="113">panorámaképek + kizártak</text>
+      <rect class="b" x="290" y="55" width="190" height="90" rx="10"/><text class="t" x="310" y="88">Eligibility</text><text class="s" x="310" y="113">sor + referenciák</text>
+      <rect class="w" x="550" y="55" width="190" height="90" rx="10"/><text class="t" x="570" y="88">Pixel worker</text><text class="s" x="570" y="113">match + residualok</text>
+      <rect class="b" x="810" y="55" width="190" height="90" rx="10"/><text class="t" x="830" y="88">Solver + gate</text><text class="s" x="830" y="113">elfogad / karantén / elutasít</text>
+      <path class="a" d="M220 100H290M480 100H550M740 100H810"/>
+      <rect class="b" x="230" y="230" width="220" height="88" rx="10"/><text class="t" x="250" y="263">IndexedDB futásállapot</text><text class="s" x="250" y="288">pause/resume, nincs képpontcache</text>
+      <rect class="g" x="590" y="230" width="220" height="88" rx="10"/><text class="t" x="610" y="263">Sidecar JSON export</text><text class="s" x="610" y="288">provenance + minősítés</text>
+      <path class="a" d="M645 145V195H340V230M905 145V195H700V230"/>
+      <path class="a" d="M700 195V230"/>
+      <text class="s" x="31" y="350">A normál <tspan fill="#f7ca72">panoramaProducts()</tspan> és canonical metadata út változatlan; csak explicit bekapcsolt szintetikus réteg olvassa az elfogadott sidecart.</text>
+    </svg>
+    <table>
+      <thead><tr><th>Új modul</th><th>Felelősség</th><th>Függhet</th></tr></thead>
+      <tbody>
+        <tr><td><code>dist/synthetic-geometry/eligibility.mjs</code></td><td>Tiszta jelölt- és referenciaválasztás, termékcsalád-egyezés, kizárási okok.</td><td>Normalizált képrekordok; DOM nélkül.</td></tr>
+        <tr><td><code>dist/synthetic-geometry/match.worker.js</code></td><td>Pixelolvasás, előfeldolgozás, párosítás, robusztus geometriai szűrés, mérési napló.</td><td>Transferált bitmapok és explicit munkakérés; UI nélkül.</td></tr>
+        <tr><td><code>dist/synthetic-geometry/solver.mjs</code></td><td>Sugár-/pózbecslés, CAHV-képzés kizárólag dokumentált bemenetre, minőségi kapu.</td><td>Tiszta numerikus bemenet/kimenet; tesztelhető.</td></tr>
+        <tr><td><code>dist/synthetic-geometry/schema.mjs</code></td><td>Sidecar validálás, determinisztikus export, provenance.</td><td>Tiszta adatok; fájl/DOM nélkül.</td></tr>
+        <tr><td><code>dist/synthetic-geometry/store.mjs</code></td><td>Saját, verziózott IndexedDB futássor; takarítás és kvótafigyelés.</td><td>Csak extension context.</td></tr>
+        <tr><td><code>dist/synthetic-geometry/entry.mjs</code></td><td>Rejtett kutatási panel, indítás/szünet/export, <code>loadEpoch</code>-biztonság.</td><td>Az <code>app.js</code> explicit, pillanatfelvétel-alapú scene contextje.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Vezérlő helye:</strong> a <code>dist/index.html</code> <code>.header-tools</code> konténerében az új, kezdetben <code>hidden</code> <code>button#syntheticGeometryToggle</code> közvetlenül a meglévő <code>label.presentation-mouse-toggle</code> elé kerül. A DOM-sorrend és a fejléc flex-sorrendje ezért garantálja, hogy a gomb attól balra jelenjen meg. Csak az <code>isExtensionContext</code> és az explicit kutatási aktiválás után válik láthatóvá; a rejtettség nem jogosultságkezelés.</p>
+    <p><strong>Integráció:</strong> az <code>app.js</code> nem kap új képfeldolgozó üzleti logikát. Egy keskeny <code>initializeSyntheticGeometryMode({ isExtensionContext, getSceneContext, saveBlob })</code> belépést és egy olvasó adaptert kap. A scene contextnek rover, Sol, helyszín-kulcs, <code>loadEpoch</code>, referenciák és kizárt rekordok immutable pillanatképét kell átadnia; elavult eredmény nem írhat az új helyszínre.</p>
+  </section>
+
+  <section id="contract">
+    <h2>5. Adatszerződés és kézi import</h2>
+    <p>A canonical <code>mars-rover-360-export/v1</code> manifest nem keverendő össze a kutatási kimenettel. Az automatikusan letöltött fájl külön sidecar, de rekordszinten szándékosan a canonical manifest <code>images[]</code> alakját követi: megőrzi az eredeti azonosító-, URL-, Sol-, műszer- és képméretmezőket, és a renderer által már ismert <code>camera_model_type</code>, <code>camera_model_component_list</code>, <code>geometry_attitude</code> mezőkben adja át a becsült geometriát. Csak a provenance külön mező.</p>
+    <pre><code>mars-rover-360-curiosity-sol-1234-synthetic-geometry-v1.json
+
+{
+  "format": "mars-rover-360-synthetic-geometry/v1",
+  "rover": "curiosity",
+  "sol": 1234,
+  "locationKey": "…",
+  "createdAt": "2026-12-13T…Z",
+  "algorithm": { "name": "local-feature-pose", "version": "…", "parameters": { "…": "…" } },
+  "images": [{
+    "imageid": "…",
+    "rover": "curiosity",
+    "sol": 1234,
+    "instrument": "MAST_LEFT",
+    "https_url": "…",
+    "width": 0,
+    "height": 0,
+    "camera_model_type": "CAHV",
+    "camera_model_component_list": "C;A;H;V",
+    "geometry_attitude": [0, 0, 0, 0],
+    "status": "accepted|quarantined|rejected",
+    "synthetic": true,
+    "sourceInstrument": "MAST_LEFT",
+    "references": [{ "imageId": "…", "role": "geometry-source" }],
+    "synthetic_geometry": { "modelType": "CAHV", "components": { "C": [], "A": [], "H": [], "V": [] } },
+    "quality": { "inliers": 0, "inlierRatio": 0, "angularResidualDeg": 0, "coverage": 0 },
+    "decision": { "reason": "…", "reviewRequired": true }
+  }]
+}</code></pre>
+    <div class="callout">
+      <p><strong>Adatfeldolgozói illesztés:</strong> a kézi <code>mars-data-dump</code> folyamat emberi indítása és a canonical import változatlan marad, de a script új, szűk útvonalat kap a <code>…-synthetic-geometry-v1.json</code> névre: validálja a sidecar saját <code>format</code> értékét, roverét, Solját, az <code>images[]</code> kompatibilis mezőit és a kötelező provenance-t, majd tömörítve ugyanabba a sorszámtartományos mappába teszi. A név <code>…-synthetic-geometry-v1.json.gz</code>. Érvénytelen vagy nem elfogadott rekord nem importálható.</p>
+      <p><strong>Alkalmazásbeli feldolgozás:</strong> <code>localSyntheticRoverRecords()</code> a canonical <code>localRoverRecords()</code> mellett, csak bekapcsolt szintetikus rétegnél tölti a sidecart. A <code>mergeSyntheticRoverRecords()</code> a canonical rekordokat változatlanul hagyja, az elfogadott, nem duplikált sidecar <code>images[]</code> rekordokat normalizálás előtt hozzáfűzi, és <code>syntheticGeometry: true</code> jelölést állít. Így a meglévő kamera- és panoráma-adatfeldolgozó ugyanazt a rekordalakot kapja, de a provenance-réteg a renderben és az UI-ban elkülöníthető.</p>
+      <p>A forrás műszerneve megmarad, a UI viszont külön <strong>„Szintetikus geometria”</strong> réteg-/provenance-szűrőt kap; így nem hamis instrumentumcímke és nem zavarja a jelenlegi <code>ROVER_FILTERS</code> szerződését.</p>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <h2>6. Feldolgozási folyamat és minőségi kapuk</h2>
+    <ol>
+      <li>A csak bővítményben látható kutatási panelt a fejlécben, a <code>label.presentation-mouse-toggle</code> bal oldalán álló <code>#syntheticGeometryToggle</code> nyitja. A felhasználó az <em>aktív helyszínt</em> vagy egy korlátos, kézzel megadott Sol-tartományt jelöl. A futás alapértelmezetten nem indul el; nem rejtett URL, és nem biztonsági mechanizmus.</li>
+      <li>Az eligibility modul felveszi az érintett Solok <code>excludedImagesAtLocation()</code> eredményét, minden jelölthöz rögzíti a kizárás okát, és kiválasztja az érvényes geometriájú helyi referenciahalmazt.</li>
+      <li>Minden jelöltön előbb olvashatósági próba fut. HTTP-, decode-, CORS- vagy memóriahiba <code>unavailable</code> állapot, nem becslés.</li>
+      <li><strong>1. szint:</strong> ha az azonos termékcsaládú társkép igazoltan ugyanazt a fizikai felvételt/fényképezőt reprezentálja, a meglévő geometria csak explicit méret-, crop- és termékazonosság-ellenőrzés után vihető át. Nyers/demosaic-köteles termék nem kerül ide.</li>
+      <li><strong>2. szint:</strong> a worker kiszámítja a több referencia elleni képi egyezéseket. Kötelező: kétirányú párosítás, egyediség/ratio szűrés, térbeli szórás, RANSAC inlier-ek és külön visszatartott referencia elleni ellenőrzés.</li>
+      <li>A solver csak elegendő, nem kollineáris, több referencia által alátámasztott mérésből becsül. A torzítás nélküli CAHV-re redukálható képet adhat ki; a fel nem oldott torzítás, túl kicsi látómező, nagy residual vagy bizonytalan attitűd kötelező elutasítás.</li>
+      <li>Az eredmény <code>accepted</code>, <code>quarantined</code>, <code>rejected</code> vagy <code>unavailable</code>. Csak az <code>accepted</code> kerülhet az ideiglenes, alapból rejtett szintetikus rétegbe. A teljes futási jegyzőkönyv automatikusan JSON-ként letölthető a meglévő böngésző-letöltési mechanizmussal.</li>
+    </ol>
+    <p><strong>Erőforrás-szabály:</strong> egyszerre egy jelölt és legfeljebb néhány méretkorlátozott referencia legyen dekódolva; futásonként legyen elemszám-, hálózat-, idő- és memóriakeret. A sor szüneteltethető, folytatható, leállítható. A „minden Sol” csak explicit, felső korlátos tartományként indítható, soha nem végtelen automatikaként.</p>
+  </section>
+
+  <section id="phases">
+    <h2>7. Végrehajtási sorrend</h2>
+    <article class="phase">
+      <h3>0. Mérési spike és adatkészlet</h3>
+      <p><strong>Cél:</strong> válasszak több rover/instrumentum ismert geometriájú, helyszínenkénti referenciaesetet, majd rejtsük el a célkép geometriáját és mérjük vissza a rekonstrukciót. A termékcsalád-átvitel és a képi illesztés külön benchmarkot kap.</p>
+      <p><strong>Kapuk:</strong> reprodukálható futás, nincs hamis elfogadás a kontrollkészleten, és a residual/irányhiba küszöbök adatokból kalibrálhatók. Ha nincs elég jó mérés, a 2. szint nem épül meg; csak az 1. szint marad.</p>
+    </article>
+    <article class="phase">
+      <h3>1. Tiszta szerződések, eligibility és sidecar séma</h3>
+      <p><strong>Érintett:</strong> új <code>eligibility.mjs</code>, <code>schema.mjs</code>, Node-regressziós tesztek. A kimeneti <code>images[]</code> rekord a canonical manifest releváns képsémáját követi, a <code>synthetic_geometry</code> és provenance mezőkkel; a bemenet/kimenet és az elutasítási okok függetlenek a DOM-tól és a workertől.</p>
+      <p><strong>Elfogadás:</strong> Curiosity termékcsalád-társítás, más roverek kizárt rekordjai, hiányos rekord, helyszíneltérés és duplikátum determinisztikus tesztjei zöldek; a séma visszautasítja a canonical mezőket vagy provenance-t nélkülöző szintetikus képet.</p>
+    </article>
+    <article class="phase">
+      <h3>2. Extension pixel-worker, futássor és aktiváló vezérlő</h3>
+      <p><strong>Érintett:</strong> új worker, <code>store.mjs</code>, <code>entry.mjs</code>, <code>dist/index.html</code>, <code>dist/styles.css</code>, keskeny inicializálás az <code>app.js</code>-ből. A <code>#syntheticGeometryToggle</code> közvetlenül a <code>label.presentation-mouse-toggle</code> elé kerül. Az extension context és a <code>loadEpoch</code> kötelező előfeltétel; a webes kiadásban nincs látható kezelés.</p>
+      <p><strong>Elfogadás:</strong> strukturált DOM-teszt igazolja a közvetlen testvérsorrendet és az extensionen kívüli rejtettséget; pixelhiba nem omlasztja össze a normál nézetet; pause/resume után ugyanaz a determinisztikus sor és eredmény; bitmapok lezáródnak.</p>
+    </article>
+    <article class="phase">
+      <h3>3. 1. szintű geometriaátvitel és karantén UI</h3>
+      <p><strong>Érintett:</strong> a Curiosity MASTCAM társítás célzott felhasználása, review-lista, JSON-export. Nem módosítja a canonical manifestet vagy a normál panorámajelöltet.</p>
+      <p><strong>Elfogadás:</strong> csak ellenőrizhető társ kap át geometriát; a panel a forrás- és minőségi adatokat láthatóvá teszi; a szintetikus réteg kikapcsolt állapotban nulla renderhatású.</p>
+    </article>
+    <article class="phase">
+      <h3>4. 2. szintű illesztés és pózbecslés</h3>
+      <p><strong>Feltétel:</strong> a 0. fázis kapui teljesülnek. A matcher/solver külön tiszta teszteket kap, eredeti geometriájú visszamérési fixture-ökkel. Nincs külső, futásidőben letöltött CV-könyvtár; ha később szükséges, csak csomagolt, felülvizsgált függőség döntési pont után.</p>
+    </article>
+    <article class="phase">
+      <h3>5. Ellenőrzött sidecar-import, adatfeldolgozói összeolvasás és külön réteg</h3>
+      <p><strong>Feltétel:</strong> exportált adatokon végzett kézi szakértői mintaellenőrzés. A manuális importer bővül a canonical-szerű <code>images[]</code> sidecar validálására és tömörítésére; a local loaderben a <code>localSyntheticRoverRecords()</code> + <code>mergeSyntheticRoverRecords()</code> kizárólag engedélyezett rétegnél fut. Kötelező teszt: canonical rekord érintetlen, duplikátum nem jön létre, hibás sidecar nem kerül a feldolgozóba. A projekttopológia ebben a diffben frissül.</p>
+    </article>
+  </section>
+
+  <section id="verification">
+    <h2>8. Ellenőrzés és elfogadási feltételek</h2>
+    <table>
+      <thead><tr><th>Szint</th><th>Gépi bizonyíték</th><th>Nem automatizálható rész</th></tr></thead>
+      <tbody>
+        <tr><td>Séma és döntési logika</td><td>Node-tesztek: hibás export elutasítása; provenance kötelező; determinisztikus JSON; eredeti rekord változatlan.</td><td>—</td></tr>
+        <tr><td>Képfeldolgozás</td><td>Ismert geometriát elrejtő fixture; saját residual/irányhiba benchmark; pozitív és negatív párok; memória/bitmap lezárás.</td><td>A küszöbök szakmai megfelelőségének mintavételes értékelése.</td></tr>
+        <tr><td>Aszinkron életciklus</td><td>Helyszín- vagy Solváltás közben késő eredmény elvetése; pause/resume; cancel; pixelhiba; kvótahiba.</td><td>—</td></tr>
+        <tr><td>Integráció</td><td><code>node tools/verify-runtime.mjs</code>, új regressziók és <code>git diff --check</code>; a normál panoráma szintetikus réteg nélkül változatlan jelöltlistát ad.</td><td>—</td></tr>
+        <tr><td>Felület</td><td>Strukturált DOM-állapot: csak extensionben jelenik meg, futási állapotok és exportgombok konzisztensen frissülnek.</td><td>A felhasználó egy unpacked bővítményben ellenőrzi a kutatási panelt, egy elfogadott/egy elutasított jelöltet, a réteg kapcsolását és a letöltött JSON tartalmát.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="risks">
+    <h2>9. Kockázatok, megőrzendő invariánsok és megállási pontok</h2>
+    <table>
+      <thead><tr><th>Kockázat</th><th>Védelem</th></tr></thead>
+      <tbody>
+        <tr><td>Hamis képi megfeleltetés helytelen panorámahelyre kerül.</td><td>Többlépcsős gate, több referencia, visszatartott validáció, karantén és alapból kikapcsolt réteg. Egyetlen jó homográfia nem elegendő.</td></tr>
+        <tr><td>Ismeretlen optika/torzítás hamis CAHVOR(E)-t eredményez.</td><td>Nem szintetizálunk CAHVOR(E)-t. A nem redukálható jelölt elutasított.</td></tr>
+        <tr><td>CPU, memória vagy hálózat rontja a normál panorámát.</td><td>Worker, bitmap-limit, soros feldolgozás, explicit keretek és megszakítás; normál nézethez nincs automatikus háttérfutás.</td></tr>
+        <tr><td>Összekeverednek a hivatalos és a becsült rekordok.</td><td>Más formátum, külön fájlnév, <code>synthetic: true</code>, provenance UI és explicit sidecar-olvasó.</td></tr>
+        <tr><td>Engedélybővítés növeli a felületet.</td><td>Kezdéskor nincs új engedély. A <code>downloads</code> API csak későbbi, bizonyított igény esetén külön döntéssel.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout bad">
+      <p><strong>Megállási feltétel:</strong> ha a 0. fázis kontrollkészlete bármely fals pozitív elfogadást vagy használhatatlanul nagy/instabil geometriai hibát mutat, a szabad képi pózbecslés nem kerül implementálásra. A termékcsalád-alapú, bizonyítható transzfer önállóan is hasznos és biztonságosabb eredmény maradhat.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Végrehajtási szabály</h2>
+    <p>A terv lépései munkasorrendet, nem átadási pontokat jelentenek. Végrehajtáskor a teljes, jóváhagyott hatókör és a releváns automatizált ellenőrzések lefutnak; az önálló szakmai döntések a fenti korlátokon belül születnek. Új magas kockázatú adatmodell-, engedély- vagy export/import-szerződésnél külön emberi jóváhagyási pont szükséges. Ez a terv önmagában nem felhatalmazás a megvalósításra.</p>
+    <p class="muted small">Kapcsolódó navigáció: <a href="../project-topology.md">projekt-topológia</a> · a manuális kiadási/adatimport-folyamat változatlanul felhasználói kezelésű.</p>
+  </section>
+</main>
+</body>
+</html>
