@@ -1,0 +1,1204 @@
+{
+  "version": 1,
+  "opencv": "4.10.0",
+  "seed": 12345,
+  "target": {
+    "sha256": "1860ae19c6feeca89342b5390f4fec796fbda7d9c14d31939b27f2381856df68",
+    "width": 1152,
+    "height": 432,
+    "id": "3350ML1012490031302221C00_DXXX",
+    "url": "https://mars.nasa.gov/msl-raw-images/msss/03350/mcam/3350ML1012490031302221C00_DXXX.jpg",
+    "sol": 3350,
+    "instrument": "MAST_LEFT",
+    "site": null,
+    "drive": null
+  },
+  "reference": {
+    "sha256": "6a6ecdc48cd8478f0f8e6d04e88117ff8bbfad32511ea0d548b453827e6493e6",
+    "width": 1024,
+    "height": 1024,
+    "id": "NLB_694976379EDR_F0922002NCAM00273M_",
+    "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03351/opgs/edr/ncam/NLB_694976379EDR_F0922002NCAM00273M_.JPG",
+    "sol": 3351,
+    "instrument": "NAV_LEFT_B",
+    "site": 92,
+    "drive": 2002,
+    "camera": "CAHVOR"
+  },
+  "positive": [
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        710,
+        2403
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 16,
+      "inliers": 16,
+      "medianSymmetricOriginalPx": 1.0397980213165283,
+      "cells": [
+        8,
+        2
+      ],
+      "cells8": [
+        13,
+        4
+      ],
+      "hullFraction": [
+        0.20547200874875196,
+        0.007115939290895934
+      ],
+      "elapsedMs": 162
+    },
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "smooth",
+      "keypoints": [
+        737,
+        2844
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 16,
+      "inliers": 16,
+      "medianSymmetricOriginalPx": 1.2021747827529907,
+      "cells": [
+        7,
+        2
+      ],
+      "cells8": [
+        13,
+        4
+      ],
+      "hullFraction": [
+        0.22273857302328537,
+        0.007732337679902557
+      ],
+      "elapsedMs": 169
+    },
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "clahe",
+      "keypoints": [
+        4000,
+        2951
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 9,
+      "inliers": 8,
+      "medianSymmetricOriginalPx": 0.6227308511734009,
+      "cells": [
+        6,
+        2
+      ],
+      "cells8": [
+        7,
+        4
+      ],
+      "hullFraction": [
+        0.18072483645501988,
+        0.006310336762210156
+      ],
+      "elapsedMs": 494
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "original",
+      "keypoints": [
+        1450,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 62,
+      "inliers": 49,
+      "medianSymmetricOriginalPx": 0.8814352750778198,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        23,
+        4
+      ],
+      "hullFraction": [
+        0.32980492335555756,
+        0.01119001377796458
+      ],
+      "elapsedMs": 459
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "smooth",
+      "keypoints": [
+        2099,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 46,
+      "inliers": 40,
+      "medianSymmetricOriginalPx": 0.988620936870575,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        23,
+        4
+      ],
+      "hullFraction": [
+        0.3252732921998612,
+        0.0111053935215093
+      ],
+      "elapsedMs": 480
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "clahe",
+      "keypoints": [
+        1852,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 26,
+      "inliers": 25,
+      "medianSymmetricOriginalPx": 0.6066368222236633,
+      "cells": [
+        8,
+        2
+      ],
+      "cells8": [
+        14,
+        4
+      ],
+      "hullFraction": [
+        0.2675887923461839,
+        0.009062702490275854
+      ],
+      "elapsedMs": 450
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "original",
+      "keypoints": [
+        2855,
+        4001
+      ],
+      "ambiguousDescriptors": [
+        71,
+        0
+      ],
+      "matches": 52,
+      "inliers": 46,
+      "medianSymmetricOriginalPx": 0.9294425845146179,
+      "cells": [
+        9,
+        2
+      ],
+      "cells8": [
+        22,
+        4
+      ],
+      "hullFraction": [
+        0.2714106046260773,
+        0.009364068371633394
+      ],
+      "elapsedMs": 1152
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "smooth",
+      "keypoints": [
+        4000,
+        4001
+      ],
+      "ambiguousDescriptors": [
+        49,
+        0
+      ],
+      "matches": 49,
+      "inliers": 40,
+      "medianSymmetricOriginalPx": 0.9695830345153809,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        22,
+        4
+      ],
+      "hullFraction": [
+        0.3029921456138626,
+        0.01037775812940911
+      ],
+      "elapsedMs": 1058
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "clahe",
+      "keypoints": [
+        3574,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        8,
+        0
+      ],
+      "matches": 24,
+      "inliers": 20,
+      "medianSymmetricOriginalPx": 0.5029031038284302,
+      "cells": [
+        7,
+        2
+      ],
+      "cells8": [
+        12,
+        4
+      ],
+      "hullFraction": [
+        0.16716702038520234,
+        0.005645487147735384
+      ],
+      "elapsedMs": 1131
+    }
+  ],
+  "syntheticControls": {
+    "targetRotated20DegScaled08": {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "original",
+      "keypoints": [
+        1450,
+        1402
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 712,
+      "inliers": 711,
+      "medianSymmetricOriginalPx": 0.19029392302036285,
+      "cells": [
+        11,
+        10
+      ],
+      "cells8": [
+        34,
+        28
+      ],
+      "hullFraction": [
+        0.4679279892613734,
+        0.3001882715428023
+      ],
+      "elapsedMs": 162
+    },
+    "uniform": {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        0,
+        0
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 0,
+      "inliers": 0,
+      "medianSymmetricOriginalPx": null,
+      "cells": [
+        0,
+        0
+      ]
+    },
+    "repeatedPattern": {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        4500,
+        4500
+      ],
+      "ambiguousDescriptors": [
+        4478,
+        4478
+      ],
+      "matches": 6,
+      "inliers": 6,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        4,
+        4
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.8213265972084389,
+        0.8213265972084389
+      ],
+      "elapsedMs": 420
+    }
+  },
+  "negativeInput": {
+    "sha256": "db94d5eb1ba292fb13354ff42037ceb94c262c12c7ea7773ec269dc0ad5b7c1a",
+    "width": 1024,
+    "height": 1024,
+    "id": "FLB_694791632EDR_F0921656FHAZ00200M_",
+    "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/fcam/FLB_694791632EDR_F0921656FHAZ00200M_.JPG",
+    "sol": 3349,
+    "instrument": "FHAZ"
+  },
+  "negative": [
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        710,
+        2994
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 2,
+      "inliers": 0,
+      "medianSymmetricOriginalPx": null,
+      "cells": [
+        0,
+        0
+      ],
+      "elapsedMs": 182
+    },
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "smooth",
+      "keypoints": [
+        737,
+        3523
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 2,
+      "inliers": 0,
+      "medianSymmetricOriginalPx": null,
+      "cells": [
+        0,
+        0
+      ],
+      "elapsedMs": 218
+    },
+    {
+      "longSide": 512,
+      "referenceLongSide": 512,
+      "variant": "clahe",
+      "keypoints": [
+        4000,
+        3974
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 4,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        3,
+        3
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.08311988488004474,
+        0.06633364115423035
+      ],
+      "elapsedMs": 623
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "original",
+      "keypoints": [
+        1450,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 4,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        4,
+        3
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.060305623846126366,
+        0.06183575463022084
+      ],
+      "elapsedMs": 434
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "smooth",
+      "keypoints": [
+        2099,
+        4001
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 7,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        4,
+        4
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.11238771844788964,
+        0.09771782625938252
+      ],
+      "elapsedMs": 482
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 1024,
+      "variant": "clahe",
+      "keypoints": [
+        1852,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 6,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        4,
+        4
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.05337563814723515,
+        0.14325556303012466
+      ],
+      "elapsedMs": 468
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "original",
+      "keypoints": [
+        2855,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        71,
+        0
+      ],
+      "matches": 1,
+      "inliers": 0,
+      "medianSymmetricOriginalPx": null,
+      "cells": [
+        0,
+        0
+      ],
+      "elapsedMs": 1049
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "smooth",
+      "keypoints": [
+        4000,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        49,
+        0
+      ],
+      "matches": 4,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        2,
+        4
+      ],
+      "cells8": [
+        3,
+        4
+      ],
+      "hullFraction": [
+        0.019159267113575556,
+        0.10596412425521451
+      ],
+      "elapsedMs": 1186
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 2048,
+      "variant": "clahe",
+      "keypoints": [
+        3574,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        8,
+        0
+      ],
+      "matches": 6,
+      "inliers": 4,
+      "medianSymmetricOriginalPx": 0.0,
+      "cells": [
+        3,
+        4
+      ],
+      "cells8": [
+        4,
+        4
+      ],
+      "hullFraction": [
+        0.05180518384583621,
+        0.03022384594278371
+      ],
+      "elapsedMs": 1193
+    }
+  ],
+  "limitations": [
+    "research-only native OpenCV; not MV3 WASM",
+    "4x4 grid counts do not test non-collinearity",
+    "negative overlap is assumed, not independently established",
+    "target-reference common frame and baseline unknown",
+    "full image resized without tiling",
+    "no independent pose or visual validation",
+    "ambiguity-filter threshold is provisional and not calibrated on diverse data",
+    "4x4 and 8x8 grid counts are reported independently; 8x8 does not establish pose accuracy",
+    "MV3 probe used custom unreviewed glue patch; synchronous SIFT path only; 8-worker resource use unmeasured",
+    "same-drive SIFT pose controls do not meet the preliminary 1-degree axis goal",
+    "two passing low-baseline controls share the same target image and are not independent generalization evidence",
+    "the given uncalibrated target baseline and scene depth remain unknown"
+  ],
+  "poseControl": {
+    "method": "existing patch matcher and iterative solver; not SIFT",
+    "targetId": "NLB_694801032EDR_D0921656TRAV01016M_",
+    "referenceId": "NLB_694801113EDR_D0921662TRAV01016M_",
+    "axisErrorDegrees": 5.81461106844033,
+    "validationRmsDegrees": 0.6780984754339259,
+    "status": "failed-1-degree-axis-goal",
+    "inputProvenance": "local gray8 files; JPEG to gray8 mapping not independently verified"
+  },
+  "unequalScales": [
+    {
+      "longSide": 512,
+      "referenceLongSide": 1024,
+      "variant": "original",
+      "keypoints": [
+        710,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 49,
+      "inliers": 44,
+      "medianSymmetricOriginalPx": 0.9814379215240479,
+      "cells": [
+        9,
+        2
+      ],
+      "cells8": [
+        24,
+        4
+      ],
+      "hullFraction": [
+        0.33148039293693127,
+        0.011273639888025322
+      ],
+      "elapsedMs": 318
+    },
+    {
+      "longSide": 512,
+      "referenceLongSide": 2048,
+      "variant": "original",
+      "keypoints": [
+        710,
+        4001
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 51,
+      "inliers": 36,
+      "medianSymmetricOriginalPx": 1.064389944076538,
+      "cells": [
+        7,
+        2
+      ],
+      "cells8": [
+        16,
+        5
+      ],
+      "hullFraction": [
+        0.22171945662470152,
+        0.007621317417795037
+      ],
+      "elapsedMs": 619
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        1450,
+        2403
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 22,
+      "inliers": 20,
+      "medianSymmetricOriginalPx": 1.2182025909423828,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        16,
+        4
+      ],
+      "hullFraction": [
+        0.2229792309107328,
+        0.007690638301659725
+      ],
+      "elapsedMs": 211
+    },
+    {
+      "longSide": 1024,
+      "referenceLongSide": 2048,
+      "variant": "original",
+      "keypoints": [
+        1450,
+        4001
+      ],
+      "ambiguousDescriptors": [
+        0,
+        0
+      ],
+      "matches": 52,
+      "inliers": 43,
+      "medianSymmetricOriginalPx": 0.87644362449646,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        23,
+        4
+      ],
+      "hullFraction": [
+        0.3362176744117556,
+        0.011517256766170991
+      ],
+      "elapsedMs": 704
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 512,
+      "variant": "original",
+      "keypoints": [
+        2855,
+        2403
+      ],
+      "ambiguousDescriptors": [
+        71,
+        0
+      ],
+      "matches": 24,
+      "inliers": 23,
+      "medianSymmetricOriginalPx": 1.2402126789093018,
+      "cells": [
+        10,
+        2
+      ],
+      "cells8": [
+        18,
+        4
+      ],
+      "hullFraction": [
+        0.2296202494049684,
+        0.007935372233908389
+      ],
+      "elapsedMs": 447
+    },
+    {
+      "longSide": 2048,
+      "referenceLongSide": 1024,
+      "variant": "original",
+      "keypoints": [
+        2855,
+        4000
+      ],
+      "ambiguousDescriptors": [
+        71,
+        0
+      ],
+      "matches": 62,
+      "inliers": 50,
+      "medianSymmetricOriginalPx": 0.7253568172454834,
+      "cells": [
+        9,
+        2
+      ],
+      "cells8": [
+        22,
+        4
+      ],
+      "hullFraction": [
+        0.34158976318653017,
+        0.011645352711981971
+      ],
+      "elapsedMs": 624
+    }
+  ],
+  "experimentalAmbiguityFilter": {
+    "distanceThreshold": 10,
+    "minimumSeparationWorkingPixels": 8,
+    "neighbors": 8,
+    "status": "research-only, uncalibrated"
+  },
+  "browserBackendProbe": {
+    "package": "@banou/opencv-wasm@0.0.6",
+    "archiveSha256": "f8e90efda9be7cda780b0c0bae694e1b2c3ad1c5a0b26eaad649090cd587d227",
+    "wasmSha256": "7445f6d45ff89336d41455d2be5753d7b07d51eb0ec993c0080fae954bc33974",
+    "wasmBytes": 48363260,
+    "nodeSiftOnTarget": 829,
+    "chromeWebWorker": {
+      "syntheticKeypoints": 140,
+      "descriptorColumns": 128,
+      "heapBytes": 134217728,
+      "csp": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+    },
+    "extensionWorker": {
+      "status": "experimental-patched-glue-runs",
+      "originalGlue": "EvalError: unsafe-eval forbidden by MV3 CSP",
+      "modifiedGlue": "research-only synchronous generic embind invoker; remaining dynamic emval path unmodified",
+      "syntheticKeypoints": 140,
+      "descriptorColumns": 128,
+      "target512Reference512": {
+        "mutualMatches": 8,
+        "inliers": 8,
+        "heapBytes": 161087488
+      },
+      "smoothed1024": {
+        "mutualMatches": 49,
+        "inliers": 45,
+        "heapBytes": 334102528,
+        "note": "not deduplicated; no coverage/independent geometry verification"
+      },
+      "warning": "custom patched glue is not a validated or releasable build"
+    },
+    "vendored": false,
+    "nodeParity": {
+      "originalAndPatchedTargetKeypoints": 829,
+      "descriptorSha256": "f29571cc032235087c0745423c34468e2634a073924c16b01a822811b2723481"
+    }
+  },
+  "knownGeometryControls": [
+    {
+      "targetId": "NLB_694801032EDR_D0921656TRAV01016M_",
+      "referenceId": "NLB_694801113EDR_D0921662TRAV01016M_",
+      "targetSha256": "9624ea84529633425df9e6332771d0c26fc24522c67f0f6c17b5d8f8575767a8",
+      "referenceSha256": "0201998e7d605c8ae9f7fdd0045a9cae31dade167ea2238da331cbf37895085e",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 764,
+      "trainingCount": 502,
+      "trainingInliers": 500,
+      "heldoutCount": 262,
+      "axisErrorDegrees": 5.924039947497677,
+      "heldoutAngularRmsDegrees": 2.287748167445246,
+      "heldoutAngularMedianDegrees": 0.9505284315805708,
+      "knownGeometryHeldoutRmsDegrees": 5.783520377912127,
+      "knownGeometryHeldoutMedianDegrees": 5.546283813277857,
+      "commonFrameTriangulation": null,
+      "trainingRmsDegrees": 0.8329440837828586,
+      "solverValidationRmsDegrees": 0.8730734240879786,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694801032EDR_D0921656TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1656,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694801113EDR_D0921662TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1662,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "status": "failed-preliminary-goal"
+    },
+    {
+      "targetId": "NLB_694801170EDR_D0921668TRAV01016M_",
+      "referenceId": "NLB_694801270EDR_D0921674TRAV01016M_",
+      "targetSha256": "4bf979868a044a26a5bf15502f28d56a6796082af57dc9246fa40de402d2070b",
+      "referenceSha256": "a411c62e59aaca813399a73672b566c195ae4dcbf221a18458486a9cfc062dd1",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 441,
+      "trainingCount": 381,
+      "trainingInliers": 319,
+      "heldoutCount": 60,
+      "axisErrorDegrees": 11.343082730829867,
+      "heldoutAngularRmsDegrees": 6.431296371177646,
+      "heldoutAngularMedianDegrees": 5.548069819904347,
+      "knownGeometryHeldoutRmsDegrees": 14.263648823708706,
+      "knownGeometryHeldoutMedianDegrees": 8.791294984184983,
+      "commonFrameTriangulation": null,
+      "trainingRmsDegrees": 2.0832090934234335,
+      "solverValidationRmsDegrees": 2.4918241002798744,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694801170EDR_D0921668TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1668,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694801270EDR_D0921674TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1674,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "status": "failed-preliminary-goal"
+    },
+    {
+      "targetId": "NLB_694975792EDR_F0922002NCAM00353M_",
+      "referenceId": "NLB_694975824EDR_F0922002NCAM00353M_",
+      "targetSha256": "c53c4d86d3bbeeb02b6943f20b089018e1690a4a2dc7cb27278ec7d36a114729",
+      "referenceSha256": "33913e873da800e02aa84e3a8883d171b55efb089e38c4493180b4baecf85ee8",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 950,
+      "trainingCount": 697,
+      "trainingInliers": 606,
+      "heldoutCount": 253,
+      "axisErrorDegrees": 2.564808398434013,
+      "heldoutAngularRmsDegrees": 0.3216915451645762,
+      "heldoutAngularMedianDegrees": 0.20022668735384447,
+      "knownGeometryHeldoutRmsDegrees": 2.385820371788505,
+      "knownGeometryHeldoutMedianDegrees": 2.2863769938199194,
+      "commonFrameTriangulation": {
+        "baselineMeters": 0.12050249876662308,
+        "samples": 253,
+        "positiveDepthCount": 253,
+        "medianTargetDepthMeters": 2.431968412512204,
+        "medianRayGapMeters": 0.000518298371127653
+      },
+      "trainingRmsDegrees": 0.16731733713487784,
+      "solverValidationRmsDegrees": 0.34180130783227497,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03351/opgs/edr/ncam/NLB_694975792EDR_F0922002NCAM00353M_.JPG",
+        "site": 92,
+        "drive": 2002,
+        "sol": 3351,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03351/opgs/edr/ncam/NLB_694975824EDR_F0922002NCAM00353M_.JPG",
+        "site": 92,
+        "drive": 2002,
+        "sol": 3351,
+        "cameraType": "CAHVOR"
+      },
+      "status": "failed-preliminary-goal"
+    },
+    {
+      "targetId": "NLB_694805242EDR_F0921962NCAM00353M_",
+      "referenceId": "NLB_694805267EDR_F0921962NCAM00353M_",
+      "targetSha256": "35ccfea579e4606035b5f1652ecc3776c0ddbc192181ac8b52b448b542299544",
+      "referenceSha256": "cf8b995765e8eca5550fc12527864c767804d1c0b570c91cda5ad9c6d3b08e19",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 851,
+      "trainingCount": 622,
+      "trainingInliers": 575,
+      "heldoutCount": 229,
+      "axisErrorDegrees": 2.436758505166282,
+      "heldoutAngularRmsDegrees": 1.3494131361162247,
+      "heldoutAngularMedianDegrees": 0.1798990926755702,
+      "knownGeometryHeldoutRmsDegrees": 2.6808998566192095,
+      "knownGeometryHeldoutMedianDegrees": 1.7583512825021361,
+      "commonFrameTriangulation": {
+        "baselineMeters": 0.12120961944086785,
+        "samples": 229,
+        "positiveDepthCount": 229,
+        "medianTargetDepthMeters": 2.881793678546382,
+        "medianRayGapMeters": 0.00048386181685713454
+      },
+      "trainingRmsDegrees": 0.22523454217334732,
+      "solverValidationRmsDegrees": 0.2376477115110971,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694805242EDR_F0921962NCAM00353M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694805267EDR_F0921962NCAM00353M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "status": "failed-preliminary-goal"
+    },
+    {
+      "targetId": "NLB_694805039EDR_D0921962TRAV01016M_",
+      "referenceId": "NLB_694974491EDR_D0921962TRAV01017M_",
+      "targetSha256": "55aa7c99b9afcb16d4d8d3e99ece746beedbd254f739d7715100de5483c0a63d",
+      "referenceSha256": "5823ae7c98434e46d4bdd7bf6538815b07bc653b2680eb16cdd6faff20ce9bf4",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 1688,
+      "trainingCount": 1199,
+      "trainingInliers": 1194,
+      "heldoutCount": 489,
+      "axisErrorDegrees": 0.3776523938503084,
+      "heldoutAngularRmsDegrees": 0.09339514217483401,
+      "heldoutAngularMedianDegrees": 0.04839536143256829,
+      "knownGeometryHeldoutRmsDegrees": 0.356339579081199,
+      "knownGeometryHeldoutMedianDegrees": 0.35438776811799755,
+      "commonFrameTriangulation": null,
+      "trainingRmsDegrees": 0.0678067729791696,
+      "solverValidationRmsDegrees": 0.05910908825714333,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694805039EDR_D0921962TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03351/opgs/edr/ncam/NLB_694974491EDR_D0921962TRAV01017M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3351,
+        "cameraType": "CAHVOR"
+      },
+      "status": "passed-preliminary-goal"
+    },
+    {
+      "targetId": "NLB_694805039EDR_D0921962TRAV01016M_",
+      "referenceId": "NLB_694805426EDR_F0921962NCAM00270M_",
+      "targetSha256": "55aa7c99b9afcb16d4d8d3e99ece746beedbd254f739d7715100de5483c0a63d",
+      "referenceSha256": "2366cb92a469259a60fe9764c4b04e21038962f6069a0566cbced0189268d31b",
+      "method": "SIFT ratio mutual; deduplicated; spatial holdout precedes RANSAC",
+      "matches": 365,
+      "trainingCount": 251,
+      "trainingInliers": 222,
+      "heldoutCount": 114,
+      "axisErrorDegrees": 0.3625358071241193,
+      "heldoutAngularRmsDegrees": 0.09633778482214567,
+      "heldoutAngularMedianDegrees": 0.08781254924704206,
+      "knownGeometryHeldoutRmsDegrees": 0.34387526880309544,
+      "knownGeometryHeldoutMedianDegrees": 0.33914172983805807,
+      "commonFrameTriangulation": null,
+      "trainingRmsDegrees": 0.07727368875620276,
+      "solverValidationRmsDegrees": 0.07975016800486369,
+      "targetSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694805039EDR_D0921962TRAV01016M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "referenceSource": {
+        "url": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/03349/opgs/edr/ncam/NLB_694805426EDR_F0921962NCAM00270M_.JPG",
+        "site": 92,
+        "drive": 1962,
+        "sol": 3349,
+        "cameraType": "CAHVOR"
+      },
+      "status": "passed-preliminary-goal"
+    }
+  ],
+  "customSiftBuild": {
+    "opencvVersion": "4.10.0",
+    "sourceArchiveSha256": "b2171af5be6b26f7a06b1229948bbb2bdaa74fcf5cd097e0af6378fce50a6eb9",
+    "emscripten": "3.1.74",
+    "dynamicExecution": false,
+    "wasmBytes": 2230027,
+    "wasmSha256": "0ad15f68486a9580686b6dab1c857833273c5724ab6260f9e28728daa5a47e95",
+    "javascriptSha256": "331454934b4b8400b25ea14dd524fc29b4a1ee967c1b3c6e8575248e7beb98c5",
+    "status": "isolated research build, not shipped",
+    "mv3Positive1024": {
+      "features": [
+        2135,
+        4000
+      ],
+      "mutualMatches": 49,
+      "inliers": 45,
+      "heapBytes": 250085376,
+      "warnings": [
+        "no deduplication",
+        "coverage and pose not validated"
+      ],
+      "testedWasmSha256": "0ad15f68486a9580686b6dab1c857833273c5724ab6260f9e28728daa5a47e95"
+    },
+    "mv3Positive512Smooth": {
+      "mutualMatches": 7,
+      "inliers": 7,
+      "heapBytes": 69730304
+    },
+    "syntheticSmoke": {
+      "keypoints": 140,
+      "descriptorLength": 17920,
+      "heapBytes": 33554432,
+      "repeatedRuns": 20
+    },
+    "initialWasmSha256": "8209f40f185cbbebdf29f966b280ce7fe40eb3df0d778c35da62a2b7535d9745",
+    "reproducibility": {
+      "independentBuildRoots": 2,
+      "wasmSha256Equal": true,
+      "javascriptSha256Equal": true,
+      "note": "two independent configurations; OpenCV build-info timestamp and absolute roots normalized before recompiling and linking"
+    },
+    "mv3Parallel512": {
+      "workers": 8,
+      "completed": 8,
+      "featuresPerWorker": [
+        4000,
+        2808
+      ],
+      "mutualMatchesPerWorker": 7,
+      "inliersPerWorker": 7,
+      "heapBytesPerWorker": 69730304,
+      "elapsedMs": 3697,
+      "note": "one machine; does not test 8 concurrent 1024-pixel pairs"
+    },
+    "inputLimit": {
+      "width": 1024,
+      "height": 1024,
+      "maxFeatures": 4000,
+      "largerInputs": "require tiling"
+    },
+    "highTexture1024": {
+      "points": 4000,
+      "heapBytes": 268435456,
+      "input": "deterministic pseudorandom noise"
+    },
+    "smokeTestedWasmSha256": "0ad15f68486a9580686b6dab1c857833273c5724ab6260f9e28728daa5a47e95"
+  },
+  "currentWorkerMV3Probe": {
+    "status": "passed-readback",
+    "matches": 3,
+    "inliers": 0,
+    "pose": false,
+    "note": "local NASA file bytes; baseline patch matcher; no external camera model provided"
+  },
+  "currentWorkerMV3Identity": {
+    "status": "passed",
+    "matches": 360,
+    "inliers": 360,
+    "validationCount": 112,
+    "validationSplit": "caller-provided",
+    "validationRmsDegrees": 0.000114237298730738,
+    "note": "identical source and reference, synthetic CAHV"
+  },
+  "integratedProjectivePreview": {
+    "targetId": "3350ML1012490031302221C00_DXXX",
+    "referenceId": "NLB_694976379EDR_F0922002NCAM00273M_",
+    "status": "quarantined-unverified",
+    "sourceFeatureCount": 2135,
+    "referenceFeatureCount": 4000,
+    "matches": 46,
+    "inliers": 43,
+    "medianReprojectionWorkPx": 1.2550262828353833,
+    "sourceCoverageBoundingBox": 0.43597328307333577,
+    "homography": [
+      0.38328093191861035,
+      0.04512374628119432,
+      334.1069283858275,
+      0.048708586281997784,
+      0.3609072998362415,
+      304.21559099841386,
+      0.00010119498583285026,
+      0.00011279830120879372,
+      1
+    ],
+    "homographyCoordinates": "1024-long-side working pixels; source and reference retain aspect ratios",
+    "centerReferencePixel": [
+      502.12020216599024,
+      371.1784403496615
+    ],
+    "centerWorldRay": [
+      0.2690093604822011,
+      -0.9424453536624923,
+      -0.19857169821738718
+    ],
+    "extensionPanel": "finished; 0 accepted, 1 quarantined; correct reference in active location",
+    "renderEvidence": "one redraw: 1152 target image triangle draw calls at globalAlpha 0.68",
+    "visualAlignment": "not evaluated",
+    "negativeControl": {
+      "referenceId": "FLB_694791632EDR_F0921656FHAZ00200M_",
+      "matches": 5,
+      "inliers": 4,
+      "preview": null,
+      "note": "overlap absent assumed; independent visual confirmation unavailable"
+    }
+  }
+}

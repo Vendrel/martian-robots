@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-15",
+  "environment": "local Chrome for Testing 159, isolated MV3 extension; headless; one machine",
+  "positive": {
+    "sha256": [
+      "1860ae19c6feeca89342b5390f4fec796fbda7d9c14d31939b27f2381856df68",
+      "6a6ecdc48cd8478f0f8e6d04e88117ff8bbfad32511ea0d548b453827e6493e6"
+    ],
+    "features": [
+      2135,
+      4000
+    ],
+    "matches": 46,
+    "cpu_inliers": 43,
+    "cpu_match_ms": [
+      605.3,
+      593.5,
+      593.3
+    ],
+    "gpu_match_ms": [
+      66.6,
+      48.6,
+      45.4
+    ],
+    "note": "Three ordered GPU pair lists matched CPU; GPU time includes conversion, upload, compute and readback. One pair does not establish a general GPU gate."
+  },
+  "negative_control": {
+    "sha256": [
+      "1860ae19c6feeca89342b5390f4fec796fbda7d9c14d31939b27f2381856df68",
+      "db94d5eb1ba292fb13354ff42037ceb94c262c12c7ea7773ec269dc0ad5b7c1a"
+    ],
+    "features": [
+      2135,
+      4000
+    ],
+    "matches": 5,
+    "cpu_inliers": 4,
+    "cpu_match_ms": [
+      612.9,
+      609.8,
+      608.7
+    ],
+    "gpu_match_ms": [
+      111.0,
+      52.6,
+      45.1
+    ],
+    "note": "Overlap absence not independently verified; ordered GPU pairs matched CPU."
+  },
+  "repeated_pair_cache": {
+    "pairs_per_run": 10,
+    "distinct_images": 2,
+    "extractions_per_run": 2,
+    "limit_1_cold_total_ms": [
+      7287.3,
+      6489.1,
+      7556.2
+    ],
+    "limit_1_warm_total_ms": [
+      6605.3,
+      7049.8,
+      6685.4
+    ],
+    "limit_10_cold_total_ms": [
+      1920.8,
+      1800.1,
+      1847.1
+    ],
+    "limit_10_warm_total_ms": [
+      1558.3,
+      1474.8,
+      1530.7
+    ],
+    "limit_1_cold_first_ms": [
+      1004.2,
+      922.5,
+      1325.1
+    ],
+    "limit_10_cold_first_ms": [
+      1521.8,
+      1441.3,
+      1415.7
+    ],
+    "note": "The same pair was repeated to exercise sharing, not a complete site; no process peak-memory or old-path 10-worker baseline was measured."
+  },
+  "status": "Experimental GPU is not the default; real-world control coverage and full end-to-end gate remain incomplete.",
+  "expanded_gpu_control": {
+    "environment": "Chrome for Testing MV3; simultaneous full-site CPU workload; times are contended",
+    "comparisons": 21,
+    "distinct_pairs": 7,
+    "distinct_sha256": [
+      "1860ae19c6feeca89342b5390f4fec796fbda7d9c14d31939b27f2381856df68",
+      "6a6ecdc48cd8478f0f8e6d04e88117ff8bbfad32511ea0d548b453827e6493e6",
+      "db94d5eb1ba292fb13354ff42037ceb94c262c12c7ea7773ec269dc0ad5b7c1a",
+      "55aa7c99b9afcb16d4d8d3e99ece746beedbd254f739d7715100de5483c0a63d",
+      "35ccfea579e4606035b5f1652ecc3776c0ddbc192181ac8b52b448b542299544",
+      "cf8b995765e8eca5550fc12527864c767804d1c0b570c91cda5ad9c6d3b08e19",
+      "2366cb92a469259a60fe9764c4b04e21038962f6069a0566cbced0189268d31b"
+    ],
+    "match_counts": [
+      46,
+      5,
+      6,
+      1018,
+      9,
+      3427,
+      621
+    ],
+    "inliers": [
+      43,
+      4,
+      4,
+      971,
+      4,
+      3427,
+      507
+    ],
+    "result": "All ordered pair lists and deterministic homographies matched in three runs per pair; no independent visual overlap proof.",
+    "synthetic": "20 seeded cases including duplicates, ties and ratio equality; top-2 and final matches matched; fractional input CPU fallback passed.",
+    "limitation": "Not an uncontended end-to-end implementation benchmark or whole-device GPU compatibility proof."
+  },
+  "site_cpu_partial": {
+    "fixture": "NASA raw-image metadata, full pages for Sols 3349, 3350, 3351; locally replayed",
+    "pages": [
+      {
+        "page": "3349-0.json",
+        "items": 100,
+        "sha256": "b956e41e0b75c55333b651e42ac1a16465570262d61eec27da360184b8f50210"
+      },
+      {
+        "page": "3349-1.json",
+        "items": 100,
+        "sha256": "e146700f9b83e3ad23d0856d7a0c0e29c4347196c336de8ee57ca3ad5a38b92a"
+      },
+      {
+        "page": "3349-2.json",
+        "items": 100,
+        "sha256": "d54a4253b8b08b908da7bd3bccf4da18923a90b5205430406edecb356b30a4bf"
+      },
+      {
+        "page": "3349-3.json",
+        "items": 100,
+        "sha256": "583336707fa657de84ee26838dd9d390998ce628611c88919cab86dd55f23165"
+      },
+      {
+        "page": "3349-4.json",
+        "items": 100,
+        "sha256": "6bc1ac908aaa783380b2d9f0fd6737ff2d8e51a8f7cb1f0d5bfdd27615a17778"
+      },
+      {
+        "page": "3349-5.json",
+        "items": 100,
+        "sha256": "32cb96ff9a98eb6ecbdd4c5a8e398858cd6f852aafc8feefa819fdafa1c8019f"
+      },
+      {
+        "page": "3349-6.json",
+        "items": 100,
+        "sha256": "d13bd7bcfee79f0dc4bb11664265a84c5abb68c3795832a36f033046609085f1"
+      },
+      {
+        "page": "3349-7.json",
+        "items": 92,
+        "sha256": "2772bbcacdaf00eba8bb704384f1b1b1a6d0770e4919774f26006ef55ccf3cd8"
+      },
+      {
+        "page": "3350-0.json",
+        "items": 100,
+        "sha256": "c93ffdccfca2cc8f46c38790ecf76dc19038712f0845834d860e6008bbb0dfac"
+      },
+      {
+        "page": "3350-1.json",
+        "items": 100,
+        "sha256": "327bd8ac50ce3fce4f5ad4f7e9b8814d0ecc90dac4114a0fb5042d160e93dda6"
+      },
+      {
+        "page": "3350-2.json",
+        "items": 100,
+        "sha256": "c89d71ee3b4aa90ff1abe35c7ad758edbef3c3b58a2513fa608795b38b99e079"
+      },
+      {
+        "page": "3350-3.json",
+        "items": 42,
+        "sha256": "074a6926a4f24bfacb8c0893436e69d27f7bac85427ac5d26c2a4ecad1c499e9"
+      },
+      {
+        "page": "3351-0.json",
+        "items": 100,
+        "sha256": "c856d1c9f031d895106e2b3631bbd7b6f0b7faf452b130b466fec1632f7ec574"
+      },
+      {
+        "page": "3351-1.json",
+        "items": 100,
+        "sha256": "63341e678f2e283ae5bb0741a54e160eb7b7d45aa1811c1d5c7562558fb09ddf"
+      },
+      {
+        "page": "3351-2.json",
+        "items": 100,
+        "sha256": "e90e3f64356fc86221a9ca2c23e87069db05f536b5db99a82210457adfa6f0b4"
+      },
+      {
+        "page": "3351-3.json",
+        "items": 60,
+        "sha256": "259465921ff5a3e74e60d1f20f3ff5eb6d9f5b77fd5e1be6ff6303263b726ad4"
+      }
+    ],
+    "requested_parallelism": 10,
+    "candidate_count": 402,
+    "reference_count": 241,
+    "pair_count_upper_bound": 96882,
+    "last_sample": {
+      "elapsedMs": 670310,
+      "phase": "running",
+      "status": "Checking 12/402: 3349ML1012410081302114C00_DXXX",
+      "parallel": "10 active · 73 waiting · references 158/241 · CPU · 1 extractor · 253 extractions · 5385 RAM/shared hits · 0 disk hits · 0 recomputations · 493.1 MiB",
+      "cursor": 11,
+      "queue": 402,
+      "pairs": 2791,
+      "errors": 0,
+      "preview": false,
+      "references": 241,
+      "memory": {
+        "root": 54541,
+        "processes": 6,
+        "rssSumKiB": 808464
+      }
+    },
+    "sampled_peak_rss_sum": {
+      "root": 54541,
+      "processes": 6,
+      "rssSumKiB": 1302128,
+      "elapsedMs": 31213
+    },
+    "baseline_rss_sum": {
+      "root": 54541,
+      "processes": 6,
+      "rssSumKiB": 802640
+    },
+    "run_status": "paused at user request, not a complete site benchmark",
+    "limitations": "RSS sums Chrome descendant processes, potentially double-counting shared pages; sampling can miss transient peaks and does not measure total GPU memory. GPU controls ran concurrently for part of this test."
+  },
+  "integrated_one_pair": {
+    "mode": "MV3 actual controller; one active pair; full extraction and matching, same local machine; cold first CPU iteration and subsequent browser cache warm",
+    "cpu_end_to_end_ms": [
+      1792.1,
+      922,
+      918.7
+    ],
+    "gpu_end_to_end_ms": [
+      408.9,
+      407.8,
+      406.6
+    ],
+    "match_count": 46,
+    "inlier_count": 43,
+    "preview": "Identical projective preview model in all six runs",
+    "limitation": "Single pair, not a full-site or cross-device performance gate."
+  },
+  "site_gpu_partial": {
+    "status": "stopped at user request; not a completed full-site benchmark",
+    "requested_parallelism": 1,
+    "last_sample": {
+      "elapsedMs": 2220508,
+      "phase": "running",
+      "status": "Checking 184/402: 3350ML1012490031302221C00_DXXX",
+      "parallel": "1 active · 213 waiting · limit 1/1 (browser RAM ~16 GiB; working budget 4096 MiB) · references 27/241 · webgpu-experimental · 1 extractor · 425 extractions · 87837 RAM/shared hits · 0 disk hits · 0 recomputations · 510.5 MiB · storage fallback: feature-storage-limit · current tracked-memory estimate 769.9 MiB (cache 510.5, WASM 256.0 last reported, pair copies 3.4) · browser-reported JS heap 599.4 MiB (partial); not total process RAM; GPU buffers, browser, decoded images, other applications and free RAM are unknown",
+      "cursor": 183,
+      "queue": 402,
+      "pairs": 44120,
+      "errors": 0,
+      "preview": true,
+      "references": 241,
+      "memory": {
+        "root": 62389,
+        "processes": 6,
+        "rssSumKiB": 1528080
+      }
+    },
+    "sampled_peak_rss_sum": {
+      "root": 62389,
+      "processes": 6,
+      "rssSumKiB": 2116864,
+      "elapsedMs": 2045330
+    },
+    "baseline_rss_sum": {
+      "root": 62389,
+      "processes": 11,
+      "rssSumKiB": 1264048
+    },
+    "first_preview_checkpoint_ms": 661284,
+    "limitations": "RSS sums sampled Chrome descendant processes and can double-count shared pages or miss short peaks; GPU memory is not measured. First preview is observed only at a state checkpoint."
+  },
+  "controlled_site_attempt_2026_12_16": {
+    "runs": [
+      {
+        "pacing_ms": 250,
+        "outcome": "system-gpu-limit",
+        "elapsed_ms": 43528,
+        "rss_peak_kib_process_tree_sum": 1171968,
+        "sampled_max_system_gpu_percent": 90,
+        "sampled_max_process_tree_cpu_percent": 86,
+        "last_snapshot_completed_pairs": 0,
+        "last_snapshot_errors": 0,
+        "input_hash_count": 0,
+        "source": "/tmp/mars-site-gpu-controlled-full.json"
+      },
+      {
+        "pacing_ms": 2000,
+        "outcome": "time-limit",
+        "elapsed_ms": 70563,
+        "rss_peak_kib_process_tree_sum": 1168032,
+        "sampled_max_system_gpu_percent": 100,
+        "sampled_max_process_tree_cpu_percent": 67.5,
+        "last_snapshot_completed_pairs": 21,
+        "last_snapshot_errors": 0,
+        "input_hash_count": 22,
+        "source": "/tmp/mars-site-gpu-low-load.json"
+      },
+      {
+        "pacing_ms": 500,
+        "outcome": "system-gpu-limit",
+        "elapsed_ms": 1513258,
+        "rss_peak_kib_process_tree_sum": 1240480,
+        "sampled_max_system_gpu_percent": 100,
+        "sampled_max_process_tree_cpu_percent": 103.2,
+        "last_snapshot_completed_pairs": 2303,
+        "last_snapshot_errors": 0,
+        "input_hash_count": 251,
+        "source": "/tmp/mars-site-gpu-20261216-controlled.json"
+      },
+      {
+        "backend": "cpu",
+        "outcome": "interrupted-for-benchmark-logging-fix",
+        "elapsed_ms": 959112,
+        "rss_peak_kib_process_tree_sum": 1497744,
+        "last_snapshot_completed_pairs": 829,
+        "last_snapshot_errors": 0,
+        "source": "/tmp/mars-site-cpu-20261216-controlled.json"
+      }
+    ],
+    "gpu_limit": "system-wide utilization >65% for five consecutive samples; also RSS >3 GiB or process CPU >250% for five samples",
+    "cleanup": "Chrome test profiles verified stopped",
+    "limitations": "Incomplete site; sampled RSS double-counts shared pages; system GPU counters include other applications. Pacing invalidates normal throughput comparison; GPU gate remains unproven."
+  },
+  "controlled_38_target_subset": {
+    "scope": "First 38 target images of the 402-target queue, with 241 references; interrupted during target 38 at user request",
+    "cpu": {
+      "completed_targets": 37,
+      "last_saved_completed_pairs": 9042,
+      "last_saved_errors": 0,
+      "last_snapshot_elapsed_ms": 8644893,
+      "first_37_completed_snapshot_ms": 8522475,
+      "first_preview_detected_ms": 7788282,
+      "snapshot_interval_note": "approximately 60 seconds; elapsed times and completion are sampled",
+      "rss_peak_process_tree_sum_kib": 1484192,
+      "rss_note": "sampled sum may double-count shared pages; not physical system RAM or GPU memory",
+      "outcome": "interrupted-after-user-request-to-analyze-38-target-subset",
+      "source": "/tmp/mars-site-cpu-revised-20261216.json"
+    },
+    "gpu": {
+      "outcome": "system-gpu-limit",
+      "elapsed_ms": 51780,
+      "rss_peak_process_tree_sum_kib": 1358192,
+      "source": "/tmp/mars-site-gpu-revised-20261216.json",
+      "note": "System-wide GPU utilization limit stopped the run; no complete matching subset or valid full GPU timing."
+    },
+    "decision": "CPU path works on measured subset; GPU remains experimental and off by default because full equivalence and end-to-end speed gate are unproven; no extrapolation to all 402 targets."
+  }
+}

@@ -54,6 +54,24 @@
   ↔ [X] JPL PDS mesh-, stereo- és Rover PLACES-adatok; Chrome opcionális hostengedélyek
   ! A worker eredménye csak azonos rover/Sol/helyszín/kamerakontextus mellett alkalmazható; a 3D kapcsoló jelenleg rejtett (`SHOW2D3DBUTTON = false`).
 
+[F] Szintetikus panorámageometria kutatási mód
+  Leírás: csak Chrome-bővítményben, explicit indítással ellenőrzi az aktív Curiosity-helyszín kizárt MASTCAM termékcsalád-társait, és kizárólag igazolt méret-/crop-egyezés mellett készít szintetikus CAHV sidecart.
+  → [M] `dist/synthetic-geometry/entry.mjs` → `eligibility.mjs`, `task-pool.mjs`, `matching.mjs`, `iterative-pose.mjs`, `source-cache.mjs`, `feature-cache.mjs`, `feature-store.mjs`, `landmark-matcher.mjs`, `match.worker.js`, `schema.mjs`, `store.mjs`
+  → [FN] `initializeSyntheticGeometryMode()` ← `dist/app.js` scene-pillantképe
+  → [M] `dist/mars-data-dump` → validált `*-synthetic-geometry-v1.json.gz`
+  → [D] IndexedDB `martian-robots-synthetic-geometry/v1`, 24 órás kutatási metaadat-/jellemzőcache, kézzel importált sidecar
+  ! Az automatikus, félig áttetsző kutatási előnézet ideiglenes és nem ellenőrzött. A kutatási importált rétegbe csak `accepted`, provenance-szel ellátott, kézzel jóváhagyott sidecar kerülhet; az automatikus tömeges becslés nem kerül elfogadásra. A célzott folyamat saját, helyi mentett réteget használ.
+
+[F] Kézzel irányított kép-lokalizálás
+  Leírás: a rejtett kép hozzávetőleges panoráma-pozicionálása, kézzel kiválasztott vagy szögtávolság szerint rendezett referencia SIFT-illesztése, majd kifejezett felhasználói mentés Solonkénti helyi sidecarba.
+  → [M] `dist/app.js` rejtett galéria, fókuszált képvezérlő és panoráma-képpont visszavetítés
+  → [M] `dist/synthetic-geometry/focused-localization.mjs`, `match.worker.js`, `landmark-matcher.mjs`, `iterative-pose.mjs`, `feature-cache.mjs`, `feature-store.mjs`, `schema.mjs`
+  → [M] `dist/mastcam-demosaic.mjs`, `mastcam-demosaic.worker.js` – PDS-címkéhez és forráshash-hez kötött képspecifikus automatikus, másutt RGGB-t alapul kínáló, módosítható és nem kalibrált Bayer-előnézet; legfeljebb egy worker. A mentett panorámaképek kijelölhetők az infópanelhez, a Mastcam-szűrőt követik és teljes fedettséggel a ChemCam RMI alatt rajzolódnak.
+  → [M] `dist/synthetic-geometry/combined-export.mjs`, `focused-export.mjs`, `store.mjs` – a kézzel jóváhagyott és kutatási eredmények közös, illetve egy képre vagy a teljes érintett Solokra szűrt exportja; több Sol esetén külön v1 sidecarok gyűjteménye. Az eltérő geometriák és a felülvizsgálati állapot megmarad.
+  → [D] `localStorage` `martian-robots-focused-sift-sidecars-v1`, `mars360-mastcam-demosaic-v1`; külön 24 órás IndexedDB-s színes előnézet cache; kézzel letöltött sidecar JSON
+  → [D] A teljes referenciaképen elutasított illesztés durva homográfiája megfelelő feltételek mellett külön cache-elt referenciarészlet újramérését indíthatja; a kivágás és kiválasztás módja a sidecar minőségi adatai közé kerül.
+  ! A kamera iránya becslés; a kamera középpontja, torzítása és képi mélységviszonyai nem ismertek. Csak a felhasználó Mentés művelete hagyja jóvá a javaslatot; a mentett képek külön panorámarétege a forrás hash-ét és méretét ellenőrzi. Helyszínváltás és lapelhagyás megszakítja a workert; a tömeges és célzott SIFT-munka nem indulhat egyszerre.
+
 [F] Webes és Chrome-bővítményes terjesztés
   Leírás: a statikus alkalmazás GitHub Pagesre kerül, vagy Manifest V3-bővítményként nyílik meg.
   → [M] `.github/workflows/deploy-pages.yml` → [M] `tools/verify-runtime.mjs` → `dist/`
@@ -99,6 +117,12 @@
   ← Képvizsgálat, megosztás és state-transfer modál
   ← [M] `tools/state-transfer-regression.mjs`
   ! Az importált állapotnak ismert rovert és pozitív egész Sol-t kell tartalmaznia.
+
+[M] `dist/synthetic-geometry/`
+  Leírás: DOM-tól független eligibility-, feature-matching- és sidecar-szerződés, extension-only pixel-olvasási worker, futássor és kutatási panel.
+  ← Szintetikus panorámageometria kutatási mód
+  ← [M] `tools/synthetic-geometry-regression.mjs`
+  ! Nem generál CAHVOR(E)-t és nem ír NASA-metaadatot; az iteratív CAHV előnézet és feature-mérés kizárólag kísérleti, nem jóváhagyott geometria. Az importálható eredmény csak `synthetic: true` és kötelező provenance mellett érvényes.
 
 [M] `tools/verify-runtime.mjs`
   Leírás: a saját runtime JavaScript-fájlok szintaktikai és a tiszta modulok regressziós ellenőrzésének egyetlen Node belépési pontja.
@@ -147,9 +171,22 @@
   ← State-transfer import
   → `history.replaceState()` → panorámaállapot visszaállítása
 
+[FN] `initializeSyntheticGeometryMode()` — `dist/synthetic-geometry/entry.mjs`
+  Leírás: a rejtett extension-kutatási panelt, a soros bitmap-ellenőrzést és a sidecar-exportot kapcsolja a 2D helyszínpillanatképhez.
+  ← `dist/app.js`
+  → aktív helyszín összes érvényes kamerageometriája → műszerfüggetlen képi mérés állítható párhuzamos workerkerettel; külön termékcsalád-transzfer → `matching.mjs`/`match.worker.js` → `createSidecar()`
+  ! A futás `loadEpoch`/helyszínváltáskor és oldalelhagyáskor leáll; Cancel megszakítja a várakozásokat, a GPU-eszközt és workert lezárja, szünetben az aktív párok befejezése után a GPU-worker felszabadul. A GPU-visszaesés eszközhiba után soros, új GPU-próba csak újbóli bekapcsolással indul. A normál renderhez kizárólag felhasználói rétegkapcsolás után, validált lokális sidecar csatlakozhat.
+  ! A Sol-metaadatok és képenkénti SIFT-jellemzők 24 órás, korlátos kutatási IndexedDB-cache-ben maradhatnak Cancel után; azonos, még érvényes bemeneten a befejezett párok is újrahasználhatók. A kivonást futásonként egy tartós worker és korlátos RAM-cache osztja meg; a párosítás alapértelmezésben CPU-n fut. Külön, kísérleti GPU-kapcsoló esetén egy megosztott GPU-worker és teljes CPU-fallback szolgálja ki a párokat; a backend a szüneteltetett, aktív pár nélküli futásban is váltható. A kivonási és párhuzamos másolási memória külön költség.
+  ! Visszaállításkor a tartós helyszín- és referenciapillanatképnek egyeznie és érvényesnek kell lennie, majd a futás az aktuális epochhoz kötődik; a lejárt szünet nem folytatható; cache-adat nem elfogadott sidecar.
+  ! A kért párhuzamosság 1–10 képpár, alapértelmezésben 10; a RAM-becslés alapján számolt, ennél kisebb effektív keretet a task pool érvényesíti. A felhasználó által megadott opcionális RAM-méret böngészőbeli localStorage-ban marad. A böngésző nem látja megbízhatóan a szabad fizikai memóriát; csökkentés és szünet alatt az aktív párok befejeződnek. A részleges jelöltmérések a futásállapotba kerülnek.
+  ! A Start az aktív Curiosity-helyszín Sol-jainak rejtett Mastcam-forrásait előbb összegyűjti, majd minden kizárt jelöltet az aktív helyszín minden érvényes geometriás referenciájával összevet. A gyűjtési hiba leállítja a futást, nem ad megtévesztő részleges eredményt.
+  ! A worker a célkép 4×4-es térbeli blokkjaiból már a solverhez használt homográfia előtt különíti el az illesztő- és visszatartott pontokat; elégtelen halmaz esetén nem ad pózt. A cél kamerahelye, torzítása és főpontja továbbra sem ismert, ezért a visszatartott residual sem igazolt iránypontosság.
+  ! A helyi OpenCV/SIFT WASM-mérő projektív képponttranszformációt ad a referencia geometriájára; az áttetsző, nem validált előnézet ugyanazon `warp()` hálón rajzolódik. Ez lokális átfedési hipotézis, nem ismert kameraközéppont, térbeli mélység vagy importálható geometria. A csak helyszínhez kötött fizikai eltolás továbbra is az alkalmazás meglévő kapcsolóit és a referencia helyadatát használja.
+
 ## Változtatási ellenőrzőlista
 
 - [ ] Érint-e NASA/PDS végpontot, manifestformátumot, Chrome-engedélyt, `localStorage`- vagy IndexedDB-szerződést?
 - [ ] Érint-e `loadLocationPanorama()` → `fetchRoverImages()` → `activateLocation()` → `render()` kapcsolatot vagy a `loadEpoch` invariánst?
 - [ ] Módosul-e a panorámajelölt-választás, helyszíneltolás vagy 3D-kamerakontextus? Ha igen, frissül-e a megfelelő regressziós teszt?
+- [ ] A szintetikus geometria csak extensionben, explicit indítással fut-e, és a sidecaron kívül változatlan marad-e a canonical manifest?
 - [ ] Futtattad-e legalább a szintaktikai ellenőrzést, a két tiszta modul tesztjét és a releváns kézi böngésző-forgatókönyvet?

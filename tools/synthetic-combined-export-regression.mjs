@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {combineGeometryExport} from '../dist/synthetic-geometry/combined-export.mjs';
+import {validateSyntheticSidecar} from '../dist/synthetic-geometry/schema.mjs';
+const components={C:[0,0,0],A:[1,0,0],H:[1,2,3],V:[1,3,2]},base={imageid:'a',rover:'curiosity',sol:10,instrument:'MAST_LEFT',https_url:'https://example.test/a',width:10,height:10,camera_model_type:'CAHV',geometry_attitude:[1,0,0,0],status:'accepted',synthetic:true,references:[{imageId:'ref',role:'visual-reference'}],synthetic_geometry:{modelType:'CAHV',components,locationKey:'site'},decision:{reason:'manual',reviewRequired:false}};
+const focused={format:'mars-rover-360-synthetic-geometry/v1',rover:'curiosity',sol:10,locationKey:'site',algorithm:{name:'manual',version:'1'},createdAt:'now',review:{status:'approved',reviewedAt:'now'},images:[base],results:[]};
+const research={context:{rover:'curiosity',sol:10,locationKey:'site'},phase:'paused',cursor:2,queue:[{item:1}],pendingMeasurements:[{item:2}],images:[{...base,decision:{reason:'automatic',reviewRequired:true}}],results:[{imageId:'b',status:'quarantined',measurement:{inliers:8}}]};
+const combined=combineGeometryExport({rover:'curiosity',sol:10,locationKey:'site',focused,research});
+assert.equal(combined.review.status,'pending');assert.equal(combined.images[0].decision.reason,'manual');assert.equal(combined.sources.research.images[0].decision.reason,'automatic');assert.deepEqual(combined.sources.research.pendingMeasurements,research.pendingMeasurements);assert.deepEqual(combined.results,research.results);assert.equal(validateSyntheticSidecar(combined,{requireReviewed:true}).valid,false);
+assert.equal(combineGeometryExport({rover:'curiosity',sol:10,locationKey:'site',focused}).review.status,'approved');
+assert.throws(()=>combineGeometryExport({rover:'curiosity',sol:10,locationKey:'other',focused,research}),/invalid-research/);
+console.log('combined synthetic geometry export regressions: passed');

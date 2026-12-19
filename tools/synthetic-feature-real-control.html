@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Local SIFT and GPU control</title>
+<p>Select the two locally stored control images. They are processed locally and are not uploaded.</p>
+<label>Target <input type="file" id="target" accept="image/*"></label>
+<label>Reference <input type="file" id="reference" accept="image/*"></label>
+<button id="run">Run control</button><pre id="status">Waiting for local files.</pre>
+<script type="module" src="./synthetic-feature-real-control.mjs"></script>

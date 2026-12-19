@@ -30,11 +30,40 @@ parse_manifest_name() {
   return 1
 }
 
+parse_synthetic_manifest_name() {
+  local filename=$1
+  if [[ $filename =~ ^mars-rover-360-(curiosity|perseverance|spirit|opportunity)-sol-([1-9][0-9]*)-synthetic-geometry-v1\.json$ ]]; then
+    PARSED_ROVER=${BASH_REMATCH[1]}
+    PARSED_SOL=${BASH_REMATCH[2]}
+    return 0
+  fi
+  return 1
+}
+
 validate_manifest() {
   local file=$1 rover=$2 sol=$3
   jq -e --arg rover "$rover" --argjson sol "$sol" \
     '.format == "mars-rover-360-export/v1" and .rover == $rover and .sol == $sol and (.images | type == "array")' \
     "$file" >/dev/null 2>&1
+}
+
+validate_synthetic_manifest() {
+  local file=$1 rover=$2 sol=$3
+  jq -e --arg rover "$rover" --argjson sol "$sol" '
+    .format == "mars-rover-360-synthetic-geometry/v1" and .rover == $rover and .sol == $sol and
+    .review.status == "approved" and (.review.reviewedAt | type == "string") and
+    (.algorithm.name | type == "string") and (.algorithm.version | type == "string") and (.createdAt | type == "string") and
+    (.images | type == "array") and (.images | length > 0) and
+    all(.images[];
+      .status == "accepted" and .synthetic == true and .rover == $rover and .sol == $sol and
+      (.imageid | type == "string" and length > 0) and (.instrument | type == "string" and length > 0) and
+      (.https_url | type == "string" and startswith("https://")) and
+      (.width | type == "number" and . > 0) and (.height | type == "number" and . > 0) and
+      .camera_model_type == "CAHV" and (.geometry_attitude | type == "array" and length == 4 and all(.[]; type == "number")) and
+      .synthetic_geometry.modelType == "CAHV" and
+      (all([.synthetic_geometry.components.C,.synthetic_geometry.components.A,.synthetic_geometry.components.H,.synthetic_geometry.components.V][]; type == "array" and length == 3 and all(.[]; type == "number"))) and
+      (.references | type == "array" and length > 0) and (.decision.reviewRequired == true)
+    )' "$file" >/dev/null 2>&1
 }
 
 import_manifest() {
@@ -64,6 +93,33 @@ import_manifest() {
   log "IMPORTED: $filename -> ${rover}-metadata/$range/"
 }
 
+import_synthetic_manifest() {
+  local source=$1 filename rover sol range target_dir target temporary
+  filename=$(basename "$source")
+  if ! parse_synthetic_manifest_name "$filename"; then
+    return 0
+  fi
+  rover=$PARSED_ROVER
+  sol=$PARSED_SOL
+  if ! validate_synthetic_manifest "$source" "$rover" "$sol"; then
+    log "WAIT: incomplete, unreviewed, or invalid synthetic sidecar: $source"
+    return 0
+  fi
+  range=$(range_directory "$sol")
+  target_dir="$DIST_DIR/${rover}-metadata/$range"
+  target="$target_dir/${filename}.gz"
+  mkdir -p "$target_dir"
+  temporary="$target_dir/.${filename}.$$"
+  if ! cp -p -- "$source" "$temporary" || ! gzip -9 -- "$temporary"; then
+    rm -f -- "$temporary" "${temporary}.gz"
+    log "ERROR: unable to compress synthetic sidecar $source"
+    return 1
+  fi
+  mv -f -- "${temporary}.gz" "$target"
+  rm -f -- "$source"
+  log "IMPORTED SYNTHETIC SIDECAR: $filename -> ${rover}-metadata/$range/"
+}
+
 compress_existing_manifests() {
   local rover file
   for rover in "${ROVERS[@]}"; do
@@ -71,6 +127,9 @@ compress_existing_manifests() {
     while IFS= read -r -d '' file; do
       import_manifest "$file"
     done < <(find "$DIST_DIR/${rover}-metadata" -type f -name "mars-rover-360-${rover}-sol-*-research-manifest.json" -print0)
+    while IFS= read -r -d '' file; do
+      import_synthetic_manifest "$file"
+    done < <(find "$DIST_DIR/${rover}-metadata" -type f -name "mars-rover-360-${rover}-sol-*-synthetic-geometry-v1.json" -print0)
   done
 }
 
@@ -79,6 +138,9 @@ process_downloads() {
   while IFS= read -r -d '' file; do
     import_manifest "$file"
   done < <(find "$SOURCE_DIR" -maxdepth 1 -type f -name 'mars-rover-360-*-sol-*-research-manifest.json' -print0)
+  while IFS= read -r -d '' file; do
+    import_synthetic_manifest "$file"
+  done < <(find "$SOURCE_DIR" -maxdepth 1 -type f -name 'mars-rover-360-*-sol-*-synthetic-geometry-v1.json' -print0)
 }
 
 refresh_metadata_indexes() {
