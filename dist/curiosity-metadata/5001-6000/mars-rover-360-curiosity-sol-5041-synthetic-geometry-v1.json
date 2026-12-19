@@ -1,0 +1,1337 @@
+{
+  "format": "mars-rover-360-synthetic-geometry/v1",
+  "rover": "curiosity",
+  "sol": 5041,
+  "createdAt": "2026-12-19T13:26:47.686Z",
+  "algorithm": {
+    "name": "human-reviewed-synthetic-geometry",
+    "version": "1.0.0"
+  },
+  "review": {
+    "status": "approved",
+    "reviewedAt": "2026-12-19T13:26:47.686Z"
+  },
+  "images": [
+    {
+      "imageid": "5041MR1101320012601519C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320012601519C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9581440267544914,-0.12950140208745242,-0.25532217070217955);(902.581882917509,-13230.80065409663,723.0229758863842);(-4038.9704960891518,385.64614993306316,12642.747510182964)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9581440267544914,
+            -0.12950140208745242,
+            -0.25532217070217955
+          ],
+          "H": [
+            902.581882917509,
+            -13230.80065409663,
+            723.0229758863842
+          ],
+          "V": [
+            -4038.9704960891518,
+            385.64614993306316,
+            12642.747510182964
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-18T22:28:02.118Z"
+      },
+      "quality": {
+        "inlierCount": 16,
+        "matchCount": 24,
+        "coverage": 0.24748599440257457,
+        "validationRmsDegrees": 0.018238304958983445,
+        "validationCount": 7,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 1,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 546.9252826014254,
+            "y": 183.6233297697763
+          },
+          "direction": [
+            -0.958144026754491,
+            -0.12950140208745237,
+            -0.25532217070217944
+          ]
+        },
+        "sourceHashes": {
+          "target": "abfa28e5746729b090691be5dfa02cc1537db69e8c0721fa24d750a0b6f67d45",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320022601520C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320022601520C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9416748280073217,-0.20738366420588522,-0.2650293080357746);(1973.7028601788684,-13207.067434217608,816.3011786476399);(-4227.018970976372,122.83003949387246,12689.179335438317)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9416748280073217,
+            -0.20738366420588522,
+            -0.2650293080357746
+          ],
+          "H": [
+            1973.7028601788684,
+            -13207.067434217608,
+            816.3011786476399
+          ],
+          "V": [
+            -4227.018970976372,
+            122.83003949387246,
+            12689.179335438317
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:00:17.600Z"
+      },
+      "quality": {
+        "inlierCount": 44,
+        "matchCount": 48,
+        "coverage": 0.32543721718933977,
+        "validationRmsDegrees": 0.01426757076346488,
+        "validationCount": 15,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": {
+          "x": 520,
+          "y": 40,
+          "width": 256,
+          "height": 240
+        },
+        "regionSelection": "provisional-full-frame-homography",
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point",
+          "region-selection-used-full-frame-matches"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 651.5579935954156,
+            "y": 176.144907892528
+          },
+          "direction": [
+            -0.9441835216049312,
+            -0.21052995368714095,
+            -0.25336656474404956
+          ]
+        },
+        "sourceHashes": {
+          "target": "69fa06a79bd03f0b590ecd1db73c1ad9ab091304757291efe85cc6a752997852",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320032601521C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320032601521C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9180597724378214,-0.285589407931301,-0.27496353268909024);(3006.762063058464,-12919.608873977182,964.9139689261985);(-4371.481891323551,-109.97014957496134,12556.89416885637)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9180597724378214,
+            -0.285589407931301,
+            -0.27496353268909024
+          ],
+          "H": [
+            3006.762063058464,
+            -12919.608873977182,
+            964.9139689261985
+          ],
+          "V": [
+            -4371.481891323551,
+            -109.97014957496134,
+            12556.89416885637
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-18T22:54:03.408Z"
+      },
+      "quality": {
+        "inlierCount": 15,
+        "matchCount": 23,
+        "coverage": 0.3656211302507329,
+        "validationRmsDegrees": 0.020231446374549693,
+        "validationCount": 6,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 2,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 988.9106698268263,
+            "y": 122.34364968513195
+          },
+          "direction": [
+            -0.8583971138186972,
+            -0.4437664894176946,
+            -0.25734354053992825
+          ]
+        },
+        "sourceHashes": {
+          "target": "6a54f4b10a1e112ca6f9f0bd86af8f6dfac4026aeb9085c7f9fe15c111b6853b",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320042601522C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320042601522C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.8879490041698677,-0.3612683946948353,-0.2846606980044093);(4073.371210908095,-12665.721852675004,1035.545451457358);(-4505.208876662263,-453.8880293933104,12549.576251317616)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.8879490041698677,
+            -0.3612683946948353,
+            -0.2846606980044093
+          ],
+          "H": [
+            4073.371210908095,
+            -12665.721852675004,
+            1035.545451457358
+          ],
+          "V": [
+            -4505.208876662263,
+            -453.8880293933104,
+            12549.576251317616
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-18T22:55:16.541Z"
+      },
+      "quality": {
+        "inlierCount": 22,
+        "matchCount": 28,
+        "coverage": 0.3551189678089498,
+        "validationRmsDegrees": 0.010604797963100886,
+        "validationCount": 7,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 3,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 1074.6203874570463,
+            "y": 30.24442697522308
+          },
+          "direction": [
+            -0.8166351233251558,
+            -0.4891433207818986,
+            -0.30634276078628714
+          ]
+        },
+        "sourceHashes": {
+          "target": "e1be90001e1d1f42e2c67c8e5ebf0dfe9d2fd89a376be4b49cddfc07e22d5d18",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320052601523C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320052601523C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.8540131459304486,-0.435496787036829,-0.28461218360881335);(5100.008306715661,-12256.636528379078,1118.1941885351093);(-4480.933844822636,-754.3860618112197,12519.875538866463)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.8540131459304486,
+            -0.435496787036829,
+            -0.28461218360881335
+          ],
+          "H": [
+            5100.008306715661,
+            -12256.636528379078,
+            1118.1941885351093
+          ],
+          "V": [
+            -4480.933844822636,
+            -754.3860618112197,
+            12519.875538866463
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-18T22:56:07.408Z"
+      },
+      "quality": {
+        "inlierCount": 40,
+        "matchCount": 42,
+        "coverage": 0.33313431680258215,
+        "validationRmsDegrees": 0.01056212483976484,
+        "validationCount": 17,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": {
+          "x": 816,
+          "y": 0,
+          "width": 208,
+          "height": 224
+        },
+        "regionSelection": "provisional-full-frame-homography",
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point",
+          "region-selection-used-full-frame-matches"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 1159.5775864784562,
+            "y": -101.58937850099956
+          },
+          "direction": [
+            -0.766046494861405,
+            -0.5240688188351362,
+            -0.3721889853761131
+          ]
+        },
+        "sourceHashes": {
+          "target": "25da447bbe4ab4921fd4f6a8d2e978343680ceb8628bc92d20ec0869a840da7e",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320062601524C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320062601524C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.813594815340954,-0.5065569150055057,-0.2854182340188227);(6119.575936759133,-11829.58965229429,1224.536992236132);(-4478.326399504279,-1050.24330242061,12555.438721845123)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.813594815340954,
+            -0.5065569150055057,
+            -0.2854182340188227
+          ],
+          "H": [
+            6119.575936759133,
+            -11829.58965229429,
+            1224.536992236132
+          ],
+          "V": [
+            -4478.326399504279,
+            -1050.24330242061,
+            12555.438721845123
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-18T23:07:10.913Z"
+      },
+      "quality": {
+        "inlierCount": 14,
+        "matchCount": 19,
+        "coverage": 0.39280460004100476,
+        "validationRmsDegrees": 0.014352802453774594,
+        "validationCount": 4,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 110.16745337914288,
+            "y": 98.508765469701
+          },
+          "direction": [
+            -0.7768737771357719,
+            -0.5287090599524902,
+            -0.34195593915437883
+          ]
+        },
+        "sourceHashes": {
+          "target": "d72a24345849c6aaf4a798db01ba4dadca49dfa89d8e3e88d81bf9ce7c02f77e",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320072601525C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320072601525C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.7676273157105806,-0.5740156940037805,-0.285051376443487);(7059.088046710976,-11259.429394680272,1334.2870824129345);(-4429.852943434076,-1327.7848435410258,12526.322471983272)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.7676273157105806,
+            -0.5740156940037805,
+            -0.285051376443487
+          ],
+          "H": [
+            7059.088046710976,
+            -11259.429394680272,
+            1334.2870824129345
+          ],
+          "V": [
+            -4429.852943434076,
+            -1327.7848435410258,
+            12526.322471983272
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T11:40:59.682Z"
+      },
+      "quality": {
+        "inlierCount": 32,
+        "matchCount": 33,
+        "coverage": 0.4606932645082963,
+        "validationRmsDegrees": 0.013788321251413074,
+        "validationCount": 12,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 1,
+        "referenceCrop": {
+          "x": 0,
+          "y": 72,
+          "width": 328,
+          "height": 224
+        },
+        "regionSelection": "provisional-full-frame-homography",
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point",
+          "region-selection-used-full-frame-matches"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 255.08991703318637,
+            "y": 273.1277602893995
+          },
+          "direction": [
+            -0.753049201292323,
+            -0.6228108180793083,
+            -0.21218761819761542
+          ]
+        },
+        "sourceHashes": {
+          "target": "af688d6e64c45629376adaa66b907d78463014be7b55f95c05e8d52edc102ec5",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320082601526C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320082601526C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.7163150776348894,-0.6369207649607579,-0.28499938370937783);(7984.300640786121,-10629.80916774993,1358.1476847678475);(-4318.580050028898,-1679.7161905770781,12530.939815891066)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.7163150776348894,
+            -0.6369207649607579,
+            -0.28499938370937783
+          ],
+          "H": [
+            7984.300640786121,
+            -10629.80916774993,
+            1358.1476847678475
+          ],
+          "V": [
+            -4318.580050028898,
+            -1679.7161905770781,
+            12530.939815891066
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T11:41:16.465Z"
+      },
+      "quality": {
+        "inlierCount": 21,
+        "matchCount": 24,
+        "coverage": 0.26875074316869413,
+        "validationRmsDegrees": 0.018854737162938225,
+        "validationCount": 5,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 193.48976806379002,
+            "y": 325.0588724193132
+          },
+          "direction": [
+            -0.790728404951491,
+            -0.5859039429040029,
+            -0.1773842137632713
+          ]
+        },
+        "sourceHashes": {
+          "target": "de3364504228e3cecbae2fdf0f42ea0fa594651880c1ccb83c6926bf77263992",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320092601527C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320092601527C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.735649034211574,-0.6413234641861402,-0.2180016347366851);(7986.950327526512,-10684.199350227022,1433.1793657400065);(-3683.8087080918476,-1066.5147025010856,12852.982617886244)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.735649034211574,
+            -0.6413234641861402,
+            -0.2180016347366851
+          ],
+          "H": [
+            7986.950327526512,
+            -10684.199350227022,
+            1433.1793657400065
+          ],
+          "V": [
+            -3683.8087080918476,
+            -1066.5147025010856,
+            12852.982617886244
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T12:55:21.552Z"
+      },
+      "quality": {
+        "inlierCount": 32,
+        "matchCount": 38,
+        "coverage": 0.665915251036459,
+        "validationRmsDegrees": 0.015230946363985799,
+        "validationCount": 11,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 482.736372702519,
+            "y": 401.1968240028103
+          },
+          "direction": [
+            -0.6497566017791403,
+            -0.7545896638223712,
+            -0.0917104012468853
+          ]
+        },
+        "sourceHashes": {
+          "target": "23dd7257f786b06d426cf6c9059b133edfd71de9a2e282673eb82cc403b5c361",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320102601528C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320102601528C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.7860725078105781,-0.5785032849135334,-0.21777043373387417);(7039.668946377196,-11237.761333114891,1393.1717829842712);(-3718.561537239298,-780.3716672028795,12777.246746710918)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.7860725078105781,
+            -0.5785032849135334,
+            -0.21777043373387417
+          ],
+          "H": [
+            7039.668946377196,
+            -11237.761333114891,
+            1393.1717829842712
+          ],
+          "V": [
+            -3718.561537239298,
+            -780.3716672028795,
+            12777.246746710918
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T12:58:43.900Z"
+      },
+      "quality": {
+        "inlierCount": 36,
+        "matchCount": 38,
+        "coverage": 0.7654500362422231,
+        "validationRmsDegrees": 0.01760178739004466,
+        "validationCount": 12,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 3,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": {
+          "referenceImageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "modelType": "CAHVOR",
+          "pixel": {
+            "x": 376.8236160347162,
+            "y": 422.12622332238675
+          },
+          "direction": [
+            -0.7139007191165178,
+            -0.6949633058301208,
+            -0.0858589936732835
+          ]
+        },
+        "sourceHashes": {
+          "target": "1ab88d97ed80bf197140350a9fd5ce85a2cae5d58640deeef1605507d49980ca",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320112601529C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320112601529C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.6474038679604122,-0.3755542331475558,-2.01259925117169);(-0.832260123409418,-0.5097931796191048,-0.21783939266437335);(6094.767508748259,-11805.30906076504,1293.7700571233408);(-3723.9145001875568,-552.7247874659016,12803.197962665306)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998955EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.6474038679604122,
+            -0.3755542331475558,
+            -2.01259925117169
+          ],
+          "A": [
+            -0.832260123409418,
+            -0.5097931796191048,
+            -0.21783939266437335
+          ],
+          "H": [
+            6094.767508748259,
+            -11805.30906076504,
+            1293.7700571233408
+          ],
+          "V": [
+            -3723.9145001875568,
+            -552.7247874659016,
+            12803.197962665306
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:00:52.718Z"
+      },
+      "quality": {
+        "inlierCount": 23,
+        "matchCount": 24,
+        "coverage": 0.5904038532828394,
+        "validationRmsDegrees": 0.013190501999852817,
+        "validationCount": 7,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": null,
+        "sourceHashes": {
+          "target": "659c45e95bd7ceb7adf29c7e1580caf2590157a248057ed8b60cc1f270eae2ec",
+          "reference": "9091f51180a31bad826ec918aa6d083f150b93a4ebef5946dfb8447ac2cfc161"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320122601530C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320122601530C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.8727944402015229,-0.4372205808399848,-0.2169516739812274);(5081.281624780213,-12260.221906718914,1205.3697824845885);(-3703.5824510681628,-309.1870937839199,12793.859028222243)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.8727944402015229,
+            -0.4372205808399848,
+            -0.2169516739812274
+          ],
+          "H": [
+            5081.281624780213,
+            -12260.221906718914,
+            1205.3697824845885
+          ],
+          "V": [
+            -3703.5824510681628,
+            -309.1870937839199,
+            12793.859028222243
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:01:08.851Z"
+      },
+      "quality": {
+        "inlierCount": 27,
+        "matchCount": 30,
+        "coverage": 0.23986291873076548,
+        "validationRmsDegrees": 0.016129759896963854,
+        "validationCount": 10,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 0,
+        "referenceCrop": {
+          "x": 824,
+          "y": 48,
+          "width": 200,
+          "height": 264
+        },
+        "regionSelection": "provisional-full-frame-homography",
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point",
+          "region-selection-used-full-frame-matches"
+        ],
+        "manualAnchor": null,
+        "sourceHashes": {
+          "target": "c49824b8c5338d8f7e883924045671b9cbf6b6df10fb4715decf7fe96d447c11",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320132601531C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320132601531C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9067838470814782,-0.3614426608856824,-0.2170305452326744);(4056.355511979513,-12684.074119701938,1116.5610082836529);(-3693.2203413180464,-81.84761707417738,12839.37137390037)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9067838470814782,
+            -0.3614426608856824,
+            -0.2170305452326744
+          ],
+          "H": [
+            4056.355511979513,
+            -12684.074119701938,
+            1116.5610082836529
+          ],
+          "V": [
+            -3693.2203413180464,
+            -81.84761707417738,
+            12839.37137390037
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:01:21.368Z"
+      },
+      "quality": {
+        "inlierCount": 18,
+        "matchCount": 25,
+        "coverage": 0.3490509940033195,
+        "validationRmsDegrees": 0.017383625632110367,
+        "validationCount": 6,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 2,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": null,
+        "sourceHashes": {
+          "target": "3770b9665eef97177061177921c8c6ec68285541fc16f3befa9be28eebf5349e",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320152601533C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320152601533C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9588822796355361,-0.20390611740212344,-0.19740078289345764);(1928.8162397719705,-13243.155818694213,946.5655070452713);(-3374.8781335428907,406.18263392927383,12975.063608159257)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9588822796355361,
+            -0.20390611740212344,
+            -0.19740078289345764
+          ],
+          "H": [
+            1928.8162397719705,
+            -13243.155818694213,
+            946.5655070452713
+          ],
+          "V": [
+            -3374.8781335428907,
+            406.18263392927383,
+            12975.063608159257
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:02:47.251Z"
+      },
+      "quality": {
+        "inlierCount": 17,
+        "matchCount": 19,
+        "coverage": 0.19346982704043836,
+        "validationRmsDegrees": 0.01380040479227694,
+        "validationCount": 5,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 2,
+        "referenceCrop": null,
+        "regionSelection": null,
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point"
+        ],
+        "manualAnchor": null,
+        "sourceHashes": {
+          "target": "581fa0b91dbbdde0f53594c8ac7549d3e6726384caa9b09161333a912aaba57f",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    },
+    {
+      "imageid": "5041MR1101320162601534C00_DXXX",
+      "rover": "curiosity",
+      "sol": 5041,
+      "instrument": "MAST_RIGHT",
+      "https_url": "https://mars.nasa.gov/msl-raw-images/msss/05041/mcam/5041MR1101320162601534C00_DXXX.jpg",
+      "width": 1328,
+      "height": 1184,
+      "camera_model_type": "CAHV",
+      "camera_model_component_list": "(-0.8317731221167686,-0.3713161518610918,-2.0252850425083855);(-0.9746295000804321,-0.12252861493281908,-0.18730743737399336);(835.6310542336362,-13305.27404377634,810.6785580697447);(-3168.48876962209,561.054386378577,12959.215302463575)",
+      "geometry_attitude": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "accepted",
+      "synthetic": true,
+      "sourceInstrument": "MAST_RIGHT",
+      "references": [
+        {
+          "imageId": "NRB_844998897EDR_S1250558NCAM00594M_",
+          "role": "visual-reference"
+        }
+      ],
+      "synthetic_geometry": {
+        "modelType": "CAHV",
+        "components": {
+          "C": [
+            -0.8317731221167686,
+            -0.3713161518610918,
+            -2.0252850425083855
+          ],
+          "A": [
+            -0.9746295000804321,
+            -0.12252861493281908,
+            -0.18730743737399336
+          ],
+          "H": [
+            835.6310542336362,
+            -13305.27404377634,
+            810.6785580697447
+          ],
+          "V": [
+            -3168.48876962209,
+            561.054386378577,
+            12959.215302463575
+          ]
+        },
+        "locationKey": "xyz:-29.70,42.98,-6.41"
+      },
+      "decision": {
+        "reason": "human-reviewed-sift-pose",
+        "reviewRequired": false,
+        "reviewedAt": "2026-12-19T13:03:43.768Z"
+      },
+      "quality": {
+        "inlierCount": 25,
+        "matchCount": 29,
+        "coverage": 0.691444979632914,
+        "validationRmsDegrees": 0.019807102999767786,
+        "validationCount": 11,
+        "validationSelection": "training-homography-inliers",
+        "validationFold": 2,
+        "referenceCrop": {
+          "x": 408,
+          "y": 152,
+          "width": 264,
+          "height": 240
+        },
+        "regionSelection": "provisional-full-frame-homography",
+        "modelLimitations": [
+          "unknown-camera-center",
+          "unknown-target-distortion",
+          "assumed-centered-principal-point",
+          "region-selection-used-full-frame-matches"
+        ],
+        "manualAnchor": null,
+        "sourceHashes": {
+          "target": "2cc287b03cf2e38d69ea7277da3649e4f8f3f334bc5a51d6290b60b34d64bfc7",
+          "reference": "a7894f194d6ec84bb74d6fa921c823cfbaf1744c4cf2a60dcf85679da9727a77"
+        }
+      }
+    }
+  ],
+  "results": []
+}

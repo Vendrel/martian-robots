@@ -11,6 +11,6 @@ const single=makeFocusedExport({rover:'curiosity',sols:[10],sidecars,imageId:'a'
 const oneSol=makeFocusedExport({rover:'curiosity',sols:[10],sidecars});assert.deepEqual(oneSol.images.map(x=>x.imageid),['a','b']);
 const multiple=makeFocusedExport({rover:'curiosity',sols:[10,11],sidecars});assert.deepEqual(multiple.sols,[10,11]);assert.deepEqual(multiple.sidecars.flatMap(x=>x.images.map(i=>i.imageid)),['a','b','c']);assert.ok(multiple.sidecars.every(x=>validateSyntheticSidecar(x).valid));
 const runs=[{context:{rover:'curiosity',sol:10},queue:[],pendingMeasurements:[],images:[{...image('q',10),decision:{reason:'automatic',reviewRequired:true}}],results:[{imageId:'q',status:'accepted'}]}];
-const mixed=makeFocusedExport({rover:'curiosity',sols:[10],sidecars,runs});assert.equal(mixed.review.status,'pending');assert.equal(mixed.sources.research.length,1);assert.equal(mixed.images.length,3);
+const mixed=makeFocusedExport({rover:'curiosity',sols:[10],sidecars,runs});assert.equal(mixed.review.status,'approved');assert.equal(mixed.sources,undefined);assert.equal(mixed.images.length,2);assert.equal(JSON.stringify(mixed).includes('queue'),false);
 assert.throws(()=>makeFocusedExport({rover:'curiosity',sols:[10],sidecars,imageId:'missing'}),/nothing-to-export/);
 console.log('focused scoped export regressions: passed');

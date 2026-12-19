@@ -364,7 +364,7 @@ export function initializeSyntheticGeometryMode({ isExtensionContext, getSceneCo
     setStatus(phase==='paused' ? 'A previous run was restored in paused state. Review the current location, then resume.' : phase==='expired' ? 'The saved snapshot has expired. Start a fresh run; the old results remain available for export.' : `Restored ${phase} run.`);
     updateControls();
   };
-  toggle.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); if (open) { setStatus(state ? status.textContent : 'Research mode is idle. Processing never starts automatically.'); void restore(); } else onPreview?.(null); });
+  toggle.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); if (open) { setStatus(state ? status.textContent : 'Research mode is idle. Processing never starts automatically.'); updateControls(); void restore(); } else onPreview?.(null); });
   start.addEventListener('click', () => void begin());
   pause.addEventListener('click', () => { if (!state || state.phase !== 'running') return; state.phase = 'paused'; pool?.pause(); setStatus('Paused. Active image pairs finish; queued pairs will resume.'); void persist(); updateControls(); });
   gpuOption.addEventListener('change',()=>{

@@ -20,7 +20,7 @@
 [F] Helyszín- és nézetnavigáció
   Leírás: szomszédos Sol-ok felvételeiből helyszínek képzése, 2D navigáció, kijelölés, egér-, billentyűzet- és gamepadvezérlés.
   → [FN] `buildLocations()` → `activateLocation()` → `render()`
-  → [M] `dist/location-aware-projection.mjs`
+  → [M] `dist/location-aware-projection.mjs`, `dist/detail-zoom.mjs` (a látható Mastcam/RMI képközéptől függő, időzített zoomhatár)
   → [D] `s.locationTolerance`, `s.selectedLocationIndex`, kameraállapot és kijelölés
   ! A kísérleti helyfüggő eltolás alapértelmezésben minden rovernél tiltott; csak közös, méteres scene-frame-ben értelmezhető.
 
@@ -67,7 +67,7 @@
   → [M] `dist/app.js` rejtett galéria, fókuszált képvezérlő és panoráma-képpont visszavetítés
   → [M] `dist/synthetic-geometry/focused-localization.mjs`, `match.worker.js`, `landmark-matcher.mjs`, `iterative-pose.mjs`, `feature-cache.mjs`, `feature-store.mjs`, `schema.mjs`
   → [M] `dist/mastcam-demosaic.mjs`, `mastcam-demosaic.worker.js` – PDS-címkéhez és forráshash-hez kötött képspecifikus automatikus, másutt RGGB-t alapul kínáló, módosítható és nem kalibrált Bayer-előnézet; legfeljebb egy worker. A mentett panorámaképek kijelölhetők az infópanelhez, a Mastcam-szűrőt követik és teljes fedettséggel a ChemCam RMI alatt rajzolódnak.
-  → [M] `dist/synthetic-geometry/combined-export.mjs`, `focused-export.mjs`, `store.mjs` – a kézzel jóváhagyott és kutatási eredmények közös, illetve egy képre vagy a teljes érintett Solokra szűrt exportja; több Sol esetén külön v1 sidecarok gyűjteménye. Az eltérő geometriák és a felülvizsgálati állapot megmarad.
+  → [M] `dist/synthetic-geometry/combined-export.mjs`, `focused-export.mjs`, `store.mjs` – a jóváhagyott geometriák metaadat-only, egy képre vagy a teljes érintett Solokra szűrt exportja; több Sol esetén külön v1 sidecarok gyűjteménye. A kutatási futások és képbájtok nem kerülnek az exportba; a webapp a csomagolt, jóváhagyott Sol-sidecart automatikusan betölti.
   → [D] `localStorage` `martian-robots-focused-sift-sidecars-v1`, `mars360-mastcam-demosaic-v1`; külön 24 órás IndexedDB-s színes előnézet cache; kézzel letöltött sidecar JSON
   → [D] A teljes referenciaképen elutasított illesztés durva homográfiája megfelelő feltételek mellett külön cache-elt referenciarészlet újramérését indíthatja; a kivágás és kiválasztás módja a sidecar minőségi adatai közé kerül.
   ! A kamera iránya becslés; a kamera középpontja, torzítása és képi mélységviszonyai nem ismertek. Csak a felhasználó Mentés művelete hagyja jóvá a javaslatot; a mentett képek külön panorámarétege a forrás hash-ét és méretét ellenőrzi. Helyszínváltás és lapelhagyás megszakítja a workert; a tömeges és célzott SIFT-munka nem indulhat egyszerre.

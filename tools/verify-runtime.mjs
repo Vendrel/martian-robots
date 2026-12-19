@@ -24,6 +24,7 @@ const regressionTests = [
   'tools/mastcam-demosaic-regression.mjs',
   'tools/synthetic-combined-export-regression.mjs',
   'tools/focused-export-regression.mjs',
+  'tools/detail-zoom-regression.mjs',
 ];
 
 async function runtimeFiles(directory) {

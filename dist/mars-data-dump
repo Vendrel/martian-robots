@@ -62,7 +62,7 @@ validate_synthetic_manifest() {
       .camera_model_type == "CAHV" and (.geometry_attitude | type == "array" and length == 4 and all(.[]; type == "number")) and
       .synthetic_geometry.modelType == "CAHV" and
       (all([.synthetic_geometry.components.C,.synthetic_geometry.components.A,.synthetic_geometry.components.H,.synthetic_geometry.components.V][]; type == "array" and length == 3 and all(.[]; type == "number"))) and
-      (.references | type == "array" and length > 0) and (.decision.reviewRequired == true)
+      (.references | type == "array" and length > 0) and (.decision.reviewRequired == false)
     )' "$file" >/dev/null 2>&1
 }
 
@@ -133,13 +133,37 @@ compress_existing_manifests() {
   done
 }
 
+import_synthetic_collection() {
+  local source=$1 rover sol tempdir staged failed=0
+  jq -e '.format == "mars-rover-360-synthetic-geometry-collection/v1" and (.sidecars | type == "array" and length > 0) and (.rover | test("^(curiosity|perseverance|spirit|opportunity)$"))' "$source" >/dev/null 2>&1 || return 0
+  rover=$(jq -r '.rover' "$source")
+  tempdir=$(mktemp -d "${TMPDIR:-/tmp}/mars-synthetic.XXXXXXXX") || return 1
+  while IFS= read -r sol; do
+    [[ $sol =~ ^[1-9][0-9]*$ ]] || { failed=1; break; }
+    staged="$tempdir/mars-rover-360-$rover-sol-$sol-synthetic-geometry-v1.json"
+    jq --argjson sol "$sol" '.sidecars[] | select(.sol == $sol)' "$source" > "$staged" || { failed=1; break; }
+    validate_synthetic_manifest "$staged" "$rover" "$sol" || { failed=1; break; }
+  done < <(jq -r '.sidecars[].sol' "$source")
+  if (( failed )); then rm -rf -- "$tempdir"; log "WAIT: invalid synthetic collection: $source"; return 0; fi
+  for staged in "$tempdir"/*.json; do
+    [[ -f $staged ]] || continue
+    local range target
+    parse_synthetic_manifest_name "$(basename "$staged")" || { failed=1; break; }
+    range=$(range_directory "$PARSED_SOL"); target="$DIST_DIR/${rover}-metadata/$range/$(basename "$staged").gz"
+    if [[ -f $target ]] && gzip -cd -- "$target" | cmp -s -- "$staged" -; then continue; fi
+    import_synthetic_manifest "$staged" || { failed=1; break; }
+  done
+  rm -rf -- "$tempdir"
+  (( failed == 0 )) || return 1
+}
+
 process_downloads() {
   local file
   while IFS= read -r -d '' file; do
     import_manifest "$file"
   done < <(find "$SOURCE_DIR" -maxdepth 1 -type f -name 'mars-rover-360-*-sol-*-research-manifest.json' -print0)
   while IFS= read -r -d '' file; do
-    import_synthetic_manifest "$file"
+    if jq -e '.format == "mars-rover-360-synthetic-geometry-collection/v1"' "$file" >/dev/null 2>&1; then import_synthetic_collection "$file"; else import_synthetic_manifest "$file"; fi
   done < <(find "$SOURCE_DIR" -maxdepth 1 -type f -name 'mars-rover-360-*-sol-*-synthetic-geometry-v1.json' -print0)
 }
 
