@@ -25,6 +25,9 @@ const regressionTests = [
   'tools/synthetic-combined-export-regression.mjs',
   'tools/focused-export-regression.mjs',
   'tools/detail-zoom-regression.mjs',
+  'tools/synthetic-local-sidecar-regression.mjs',
+  'tools/synthetic-dump-regression.mjs',
+  'tools/synthetic-image-source-regression.mjs',
 ];
 
 async function runtimeFiles(directory) {

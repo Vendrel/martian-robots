@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {loadLocalSyntheticSidecar} from '../dist/synthetic-geometry/local-sidecar.mjs';
+const image={imageid:'test',rover:'curiosity',sol:5041,instrument:'MAST_LEFT',https_url:'https://example.test/a.jpg',width:10,height:10,camera_model_type:'CAHV',geometry_attitude:[1,0,0,0],status:'accepted',synthetic:true,references:[{imageId:'ref',role:'visual-reference'}],synthetic_geometry:{modelType:'CAHV',components:{C:[0,0,0],A:[1,0,0],H:[1,2,3],V:[1,3,2]},locationKey:'site'},decision:{reason:'reviewed',reviewRequired:false}};
+const text=JSON.stringify({format:'mars-rover-360-synthetic-geometry/v1',rover:'curiosity',sol:5041,createdAt:'now',algorithm:{name:'test',version:'1'},review:{status:'approved',reviewedAt:'now'},images:[image]}),calls=[];
+const url='https://example.test/sidecar.json.gz',options={url,rover:'curiosity',sol:5041};
+const mock=async(u)=>{calls.push(u);return new Response(text,{status:200})};
+const images=await loadLocalSyntheticSidecar({...options,fetcher:mock});assert.equal(images.length,1);assert.deepEqual(calls,['https://example.test/sidecar.json']);
+assert.equal(await loadLocalSyntheticSidecar({...options,fetcher:async()=>new Response('',{status:404})}),null);
+let count=0;const fallback=await loadLocalSyntheticSidecar({...options,fetcher:async()=>++count===1?new Response('',{status:404}):new Response('compressed',{status:200}),decompress:async()=>text});assert.equal(fallback.length,1);assert.equal(count,2);
+await assert.rejects(loadLocalSyntheticSidecar({...options,sol:5040,fetcher:mock}),/invalid-reviewed-sidecar/);
+await assert.rejects(loadLocalSyntheticSidecar({...options,fetcher:async()=>new Response('{}',{status:200})}),/invalid-sidecar-header/);
+console.log('local synthetic sidecar regressions: passed');

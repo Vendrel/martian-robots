@@ -173,7 +173,7 @@ refresh_metadata_indexes() {
     root="$DIST_DIR/${rover}-metadata"
     [ -d "$root" ] || continue
     latest=''
-    local -a sols=()
+    local -a sols=() synthetic_sols=()
     while IFS= read -r -d '' file; do
       filename=$(basename "$file")
       if [[ $filename =~ ^mars-rover-360-${rover}-sol-([1-9][0-9]*)-research-manifest\.json\.gz$ ]]; then
@@ -184,10 +184,16 @@ refresh_metadata_indexes() {
         fi
       fi
     done < <(find "$root" -type f -name "mars-rover-360-${rover}-sol-*-research-manifest.json.gz" -print0)
+    while IFS= read -r -d '' file; do
+      filename=$(basename "$file")
+      if [[ $filename =~ ^mars-rover-360-${rover}-sol-([1-9][0-9]*)-synthetic-geometry-v1\.json\.gz$ ]]; then synthetic_sols+=("${BASH_REMATCH[1]}"); fi
+    done < <(find "$root" -type f -name "mars-rover-360-${rover}-sol-*-synthetic-geometry-v1.json.gz" -print0)
     [ -n "$latest" ] || continue
+    local synthetic_sols_json=''
+    if (( ${#synthetic_sols[@]} )); then synthetic_sols_json=$(printf '%s\n' "${synthetic_sols[@]}" | sort -n -u | paste -sd, -); fi
     sols_json=$(printf '%s\n' "${sols[@]}" | sort -n -u | paste -sd, -)
     temporary="$root/.latest.json.$$"
-    printf '{\n  "format": "mars360-local-metadata-index/v2",\n  "rover": "%s",\n  "latestSol": %s,\n  "sols": [%s]\n}\n' "$rover" "$latest" "$sols_json" > "$temporary"
+    printf '{\n  "format": "mars360-local-metadata-index/v2",\n  "rover": "%s",\n  "latestSol": %s,\n  "sols": [%s],\n  "syntheticSols": [%s]\n}\n' "$rover" "$latest" "$sols_json" "$synthetic_sols_json" > "$temporary"
     mv -f -- "$temporary" "$root/latest.json"
   done
 }

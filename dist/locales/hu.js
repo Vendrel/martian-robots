@@ -119,3 +119,5 @@ window.localeDictionaries.hu.combinedExportFailure='Az összes adat exportja nem
 Object.assign(window.localeDictionaries.hu,{demosaicApply:'Színesítés alkalmazása',demosaicVerified:'A NASA PDS-címke szerint a kép R0 RGB-szűrővel készült; a forráshash alapján az RGGB automatikusan alkalmazható. Az előnézet nem kalibrált.',focusedExportImage:'Kijelölt kép JSON-ja',focusedExportLocation:'Helyszín / teljes Sol JSON-ja'});
 
 Object.assign(window.localeDictionaries.hu,{focusedOnPanorama:'PANORÁMÁN',focusedLatest:'LEGUTÓBBI'});
+
+window.localeDictionaries.hu.syntheticSourceUnverified='A böngésző nem tudja ellenőrizni a NASA-képfájl hashét; a forrás változása esetén a koordináta téves lehet. A színesítés sem érhető el ezen a forráson.';

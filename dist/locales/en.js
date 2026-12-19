@@ -116,3 +116,5 @@ window.localeDictionaries.en.combinedExportFailure='Could not export all data. C
 Object.assign(window.localeDictionaries.en,{demosaicApply:'Apply color preview',demosaicVerified:'The NASA PDS label identifies the R0 RGB filter; RGGB can be applied automatically after source hash verification. The preview is not calibrated.',focusedExportImage:'Selected image JSON',focusedExportLocation:'Location / complete Sol JSON'});
 
 Object.assign(window.localeDictionaries.en,{focusedOnPanorama:'ON PANORAMA',focusedLatest:'LATEST'});
+
+window.localeDictionaries.en.syntheticSourceUnverified='This browser cannot verify the NASA image hash; if the source changes, the coordinates may be incorrect. Color processing is also unavailable for this source.';
